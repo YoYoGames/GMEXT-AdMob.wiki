@@ -1,3 +1,15 @@
 Welcome to the GMEXT-AdMob wiki!
 
-This wiki is currently being worked on. Check back here soon to find the documentation for the AdMob extension.
+## Extension’s Features
+
+* Enable test mode (development)
+* Request GDPR Consent
+* Target ads to your specific audience
+  * Under-age
+  * Children
+  * Max Rating system
+* Use 3 distinct types of ads:
+  * Banners (7 different banner types)
+  * Interstitial
+  * RewardedVideos
+* Allows ad volume control (including mute toggle)
