@@ -20,6 +20,8 @@ This is the AdMob extension which provides functionality to developers to add Go
 
 Before you start using this extension make sure to follow our [Setup](Setup) guide. Which will get you up and running.
 
+To get started using this extension, follow the [Quick Start Guide](Quick%20Start%20Guide).
+
 ## Modules
 
 The following are the available modules from the AdMob API:
