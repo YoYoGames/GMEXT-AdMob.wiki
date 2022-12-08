@@ -16,9 +16,7 @@ AdMob_Targeting_COPPA(enable)
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 ## AdMob_Targeting_UnderAge
 
@@ -36,9 +34,7 @@ AdMob_Targeting_UnderAge(enable)
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 ## AdMob_Targeting_MaxAdContentRating
 
@@ -52,11 +48,8 @@ AdMob_Targeting_MaxAdContentRating(maxRating)
 
 |Argument|Type|Description|
 |---|---|---|
-|maxRating|Content Rating|The content rating setting to use (default: AdMob_ContentRating_GENERAL)|
+|maxRating|[Content Rating](Constants#content-rating)|The content rating setting to use (default: AdMob_ContentRating_GENERAL)|
 
 **Returns:**
 
-```gml
-N/A
-```
-
+> N/A

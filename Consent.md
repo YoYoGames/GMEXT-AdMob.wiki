@@ -2,7 +2,7 @@
 
 ## AdMob_Consent_RequestInfoUpdate [UPDATED]
 
-Allows to set the mode of the consent request being used. This function allows you to debug different regions and EEA and NON-EEA and should be passed in as a 'AdMob_Consent_Mode_*' constant. This function should be called before 'AdMob_Consent_GetStatus' and 'AdMob_Consent_GetType' in order to get the correct output from both functions.
+Allows to set the mode of the consent request being used. This function allows you to debug different regions and EEA and NON-EEA and should be passed in as a 'AdMob_Consent_Mode_*' constant. This function should be called before [AdMob_Consent_GetStatus](#admob_consent_getstatus) and [AdMob_Consent_GetType](#admob_consent_gettype) in order to get the correct output from both functions.
 
 **Syntax:**
 
@@ -12,27 +12,24 @@ AdMob_Consent_RequestInfoUpdate(testing)
 
 |Argument|Type|Description|
 |---|---|---|
-|testing|consent mode|The consent mode to use|
+|testing|[Consent Mode](Constants#consent-mode)|The consent mode to use|
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Triggers:**
 
-```gml
-Social Async Event
-```
-**<If succeeds\>**\
+> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+**<If succeeds\>**
+
 type: "AdMob_Consent_OnRequestInfoUpdated"
 
-**<If fails\>**\
-type: "AdMob_Consent_OnRequestInfoUpdateFailed"
+**<If fails\>**
 
-errorCode {int}: the error code responsible for the failure
-
+type: "AdMob_Consent_OnRequestInfoUpdateFailed"\
+errorCode {int}: the error code responsible for the failure\
 errorMessage {string}: the error message of the error code
 
 ## AdMob_Consent_GetStatus
@@ -47,19 +44,18 @@ AdMob_Consent_GetStatus()
 
 **Returns:**
 
-```gml
-{Consent status} The current status of the GDPR consent for this application.
-```
+> [Consent status](Constants#consent-status) The current status of the GDPR consent for this application.
 
 **Notes:**
 
-> If the status equals 'AdMob_Consent_Status_REQUIRED' then  we need to ask the user for GDPR consent.
+> If the status equals 'AdMob_Consent_Status_REQUIRED' then we need to ask the user for GDPR consent.
 
 **Replaces:**
 
 ```gml
 GoogleMobileAds_ConsentUserInEEA()
 ```
+
 and adds extra functionality.
 
 ## AdMob_Consent_GetType
@@ -74,9 +70,7 @@ AdMob_Consent_GetType()
 
 **Returns:**
 
-```gml
-{Consent Type} The constant representing the answer given by the user to the GDPR consent.
-```
+> [Consent Type](Constants#consent-type) The constant representing the answer given by the user to the GDPR consent.
 
 ## AdMob_Consent_IsFormAvailable
 
@@ -90,9 +84,7 @@ AdMob_Consent_IsFormAvailable()
 
 **Returns:**
 
-```gml
-{boolean}
-```
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 ## AdMob_Consent_Load [UPDATED]
 
@@ -106,15 +98,11 @@ AdMob_Consent_Load()
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Triggers:**
 
-```gml
-Social Async Event
-```
+> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 **<if succeeds\>**
 
@@ -138,15 +126,11 @@ AdMob_Consent_Show()
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Triggers:**
 
-```gml
-Social Async Event (type: "AdMob_Consent_OnShown")
-```
+> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) (type: "AdMob_Consent_OnShown")
 
 **Replaces:**
 
@@ -166,6 +150,4 @@ AdMob_Consent_Reset()
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
