@@ -1,4 +1,4 @@
-Welcome to the GMEXT-AdMob wiki!
+Welcome to the AdMob extension wiki!
 
 ## Extension’s Features
 
