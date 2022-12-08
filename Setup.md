@@ -2,7 +2,9 @@
 
 The AdMob extension is to be used alongside your google AdMob account ([web page](https://admob.google.com/home/)). All the required personal ad ids and consent messages should be handled through there.
 
-[IMPORTANT] To build and deploy to iOS it’s required for the developer to install CocoaPods. ([installation guide](https://help.yoyogames.com/hc/en-us/articles/360008958858-iOS-and-tvOS-Using-Cocoa-Pods)).
+> **:warning: IMPORTANT**
+>
+> To build and deploy to iOS it’s required for the developer to install CocoaPods. ([installation guide](https://help.yoyogames.com/hc/en-us/articles/360008958858-iOS-and-tvOS-Using-Cocoa-Pods))
 
 1. For GDPR consent you should look to follow the options below:\
 `AdMob Console` → `Privacy and Messaging` → `Go to funding choices` → `(select your project)` → `Create (new message)` → `EU Consent` → fill all the necessary details.
