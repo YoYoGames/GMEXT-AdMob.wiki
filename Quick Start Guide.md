@@ -262,7 +262,7 @@ Even though not all old functions map perfectly into the new API, the following 
 * **AdMob_Interstitial_Show()** replaces GoogleMobileAds_ShowInterstitial(...)
   * triggers the Social event “AdMob_Interstitial_OnFullyShown” if show succeeds
   * triggers the Social event “AdMob_Interstitial_OnShowFailed” if show fails
-  * triggers the Social event “AdMob_Interstitial_OnDimissed” upon dismissing
+  * triggers the Social event “AdMob_Interstitial_OnDismissed” upon dismissing
 
 ### [New Version]
 
@@ -471,7 +471,7 @@ Even though not all old functions map perfectly into the new API the following l
 * **AdMob_RewardedInterstitial_Show()**
   * triggers the event “AdMob_RewardedInsterstitial_OnFullyShown” if show succeeds
   * triggers the event “AdMob_RewardedInsterstitial_OnShowFailed” if show fails
-  * triggers the event “AdMob_RewardedInsterstitial_OnDimissed” upon dismissing
+  * triggers the event “AdMob_RewardedInsterstitial_OnDismissed” upon dismissing
   * triggers the event “AdMob_RewardedInsterstitial_OnReward” when reward conditions are met.
 
 ### [Code Sample]
