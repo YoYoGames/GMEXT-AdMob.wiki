@@ -12,7 +12,7 @@ AdMob_Interstitial_Init(interstitial_id)
 
 |Argument|Type|Description|
 |---|---|---|
-|interstitial_id|String|The unique id of the interstitial ad block.|
+|interstitial_id|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique id of the interstitial ad block.|
 
 **Returns:**
 
@@ -32,23 +32,19 @@ AdMob_Interstitial_Load()
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Triggers:**
 
-```gml
-Social Async Event
-```
-
-**<if succeeds\>**
-
-type: "AdMob_Interstitial_OnLoaded"
-
-**<if fails\>**
-
-type: "AdMob_Interstitial_OnLoadFailed"\
+> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+>
+>**<if succeeds\>**
+>
+>type: "AdMob_Interstitial_OnLoaded"
+>
+>**<if fails\>**
+>
+>type: "AdMob_Interstitial_OnLoadFailed"\
 errorCode {int}: the error code responsible for the failure\
 errorMessage {string}: the error message of the error code
 
@@ -70,9 +66,7 @@ AdMob_Interstitial_IsLoaded()
 
 **Returns:**
 
-```gml
-{boolean} 1 if ad is loaded; 0 if ad is not loaded
-```
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) 1 if ad is loaded; 0 if ad is not loaded
 
 **Replaces:**
 
@@ -92,29 +86,25 @@ AdMob_Interstitial_Show()
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Triggers:**
 
-```gml
-Social Async Event
-```
-
-**<if succeeds\>**
-
-type: "AdMob_Interstitial_OnFullyShown"
-
-**<if fails\>**
-
-type: "AdMob_Interstitial_OnShowFailed"\
+> [Social Async Event](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+>
+>**<if succeeds\>**
+>
+>type: "AdMob_Interstitial_OnFullyShown"
+>
+>**<if fails\>**
+>
+>type: "AdMob_Interstitial_OnShowFailed"\
 errorCode {int}: the error code responsible for the failure\
 errorMessage {string}: the error message of the error code
-
-Upon being dismissed another event is triggered:
-
-type: "AdMob_Interstitial_OnDismissed"
+>
+>Upon being dismissed another event is triggered:
+>
+>type: "AdMob_Interstitial_OnDismissed"
 
 **Replaces:**
 

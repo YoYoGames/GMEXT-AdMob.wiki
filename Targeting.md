@@ -12,7 +12,7 @@ AdMob_Targeting_COPPA(enable)
 
 |Argument|Type|Description|
 |---|---|---|
-|enable|Boolean|true →  on; false → off; (default: false)|
+|enable|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|true →  on; false → off; (default: false)|
 
 **Returns:**
 
@@ -30,7 +30,7 @@ AdMob_Targeting_UnderAge(enable)
 
 |Argument|Type|Description|
 |---|---|---|
-|enable|Boolean|true →  on; false → off; (default: false)|
+|enable|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|true →  on; false → off; (default: false)|
 
 **Returns:**
 

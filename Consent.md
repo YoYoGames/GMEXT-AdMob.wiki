@@ -21,16 +21,16 @@ AdMob_Consent_RequestInfoUpdate(testing)
 **Triggers:**
 
 > [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-**<If succeeds\>**
-
-type: "AdMob_Consent_OnRequestInfoUpdated"
-
-**<If fails\>**
-
-type: "AdMob_Consent_OnRequestInfoUpdateFailed"\
-errorCode {int}: the error code responsible for the failure\
-errorMessage {string}: the error message of the error code
+>
+>**<If succeeds\>**
+>
+>type: "AdMob_Consent_OnRequestInfoUpdated"
+>
+>**<If fails\>**
+>
+>type: "AdMob_Consent_OnRequestInfoUpdateFailed"\
+errorCode {[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error code responsible for the failure\
+errorMessage {[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error message of the error code
 
 ## AdMob_Consent_GetStatus
 
@@ -103,16 +103,16 @@ AdMob_Consent_Load()
 **Triggers:**
 
 > [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-**<if succeeds\>**
-
-type: "AdMob_Consent_OnLoaded"
-
-**<if fails\>**
-
-type: "AdMob_Consent_OnLoadFailed"\
-errorCode {int}: the error code responsible for the failure\
-errorMessage {string}: the error message of the error code
+>
+> **<if succeeds\>**
+>
+>type: "AdMob_Consent_OnLoaded"
+>
+> **<if fails\>**
+>
+> type: "AdMob_Consent_OnLoadFailed"\
+>errorCode {[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error code responsible for the failure\
+errorMessage {[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error message of the error code
 
 ## AdMob_Consent_Show
 

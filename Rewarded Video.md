@@ -12,13 +12,11 @@ AdMob_RewardedVideo_Init(rewarded_id)
 
 |Argument|Type|Description|
 |---|---|---|
-|rewarded_id|{string}|The unique id of the rewarded video ad block.|
+|rewarded_id|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The unique id of the rewarded video ad block.|
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 ## AdMob_RewardedVideo_Load [UPDATED]
 
@@ -32,25 +30,21 @@ AdMob_RewardedVideo_Load()
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Triggers:**
 
-```gml
-Social Async Event
-```
-
-**<if succeeds\>**
-
-type: "AdMob_RewardedVideo_OnLoaded"
-
-**<if fails\>**
-
-type: "AdMob_RewardedVideo_OnLoadFailed"\
-errorCode {int}: the error code responsible for the failure\
-errorMessage {string}: the error message of the error code
+> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+>
+>**<if succeeds\>**
+>
+>type: "AdMob_RewardedVideo_OnLoaded"
+>
+>**<if fails\>**
+>
+>type: "AdMob_RewardedVideo_OnLoadFailed"\
+errorCode {[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error code responsible for the failure\
+errorMessage {[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error message of the error code
 
 **Replaces:**
 
@@ -70,9 +64,7 @@ AdMob_RewardedVideo_IsLoaded()
 
 **Returns:**
 
-```gml
-{boolean} 1 if ad is loaded; 0 if ad is not loaded
-```
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) 1 if ad is loaded; 0 if ad is not loaded
 
 **Replaces:**
 
@@ -92,34 +84,30 @@ AdMob_RewardedVideo_Show()
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Triggers:**
 
-```gml
-Social Async Event
-```
-
-**<if succeeds\>**
-
-type: "AdMob_RewardedVideo_OnFullyShown"
-
-**<if fails\>**
-
-type: "AdMob_RewardedVideo_OnShowFailed"
-
-Upon being **dismissed** another event is triggered:
-
-type: "AdMob_RewardedVideo_OnDismissed"
-
-errorCode {int}: the error code responsible for the failure\
-errorMessage {string}: the error message of the error code
-
-**<if reward time reached\>**
-
-type: "AdMob_RewardedVideo_OnReward"
+> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+>
+>**<if succeeds\>**
+>
+>type: "AdMob_RewardedVideo_OnFullyShown"
+>
+>**<if fails\>**
+>
+>type: "AdMob_RewardedVideo_OnShowFailed"
+>
+>Upon being **dismissed** another event is triggered:
+>
+>type: "AdMob_RewardedVideo_OnDismissed"
+>
+>errorCode {[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error code responsible for the failure\
+errorMessage {[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error message of the error code
+>
+>**<if reward time reached\>**
+>
+>type: "AdMob_RewardedVideo_OnReward"
 
 **Replaces:**
 

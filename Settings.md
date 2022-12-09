@@ -12,13 +12,11 @@ AdMob_Settings_SetMuted(enable)
 
 |Argument|Type|Description|
 |---|---|---|
-|enable|boolean|true →  on; false → off|
+|enable|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|true →  on; false → off|
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 ## AdMob_Settings_SetVolume
 
@@ -32,10 +30,8 @@ AdMob_Settings_SetVolume(amount)
 
 |Argument|Type|Description|
 |---|---|---|
-|amount|Real [0-1]|The amount to set the volume to.|
+|amount|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) [0-1]|The amount to set the volume to.|
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A

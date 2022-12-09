@@ -12,7 +12,7 @@ AdMob_Banner_Init(banner_id)
 
 |Argument|Type|Description|
 |---|---|---|
-|banner_id|String|The unique id of the banner ad block.|
+|banner_id|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The unique id of the banner ad block.|
 
 **Returns:**
 
@@ -25,35 +25,31 @@ N/A
 **Syntax:**
 
 ```gml
-AdMob_Banner_Create(banner_type, true)
+AdMob_Banner_Create(banner_type, bottom)
 ```
 
 |Argument|Type|Description|
 |---|---|---|
-|banner_type|Banner Type|The type of the banner to be displayed.|
-|bottom|Boolean|Whether the banner should be placed at the bottom of the display.|
+|banner_type|[Banner Type](Constants#banner-type)|The type of the banner to be displayed.|
+|bottom|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the banner should be placed at the bottom of the display.|
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Triggers:**
 
-```gml
-Social Async Event
-```
-
-**<if succeeds\>**
-
-type: "AdMob_Banner_OnLoaded"
-
-**<if fails\>**
-
-type: "AdMob_Banner_OnLoadFailed"\
-errorCode {int}: the error code responsible for the failure\
-errorMessage {string}: the error message of the error code
+> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+>
+>**<if succeeds\>**
+>
+>type: "AdMob_Banner_OnLoaded"
+>
+>**<if fails\>**
+>
+>type: "AdMob_Banner_OnLoadFailed"\
+errorCode {[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error code responsible for the failure\
+errorMessage {[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error message of the error code
 
 **Replaces:**
 
@@ -77,9 +73,7 @@ AdMob_Banner_Move(bottom)
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Notes:**
 
@@ -103,9 +97,7 @@ AdMob_Banner_Remove()
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Replaces:**
 
@@ -125,9 +117,7 @@ AdMob_Banner_Show()
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 **Replaces:**
 
@@ -167,9 +157,7 @@ AdMob_Banner_GetWidth()
 
 **Returns:**
 
-```gml
-{real} The width of the ad.
-```
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) The width of the ad.
 
 **Replaces:**
 
@@ -193,6 +181,5 @@ AdMob_Banner_GetHeight()
 
 **Returns:**
 
-```gml
-{real} The height of the ad.
-```
+> [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) The height of the ad.
+
