@@ -16,9 +16,7 @@ AdMob_Interstitial_Init(interstitial_id)
 
 **Returns:**
 
-```gml
-N/A
-```
+> N/A
 
 ## AdMob_Interstitial_Load [UPDATED]
 
@@ -37,16 +35,20 @@ AdMob_Interstitial_Load()
 **Triggers:**
 
 > [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
->
->**<if succeeds\>**
->
->type: "AdMob_Interstitial_OnLoaded"
->
->**<if fails\>**
->
->type: "AdMob_Interstitial_OnLoadFailed"\
-errorCode {int}: the error code responsible for the failure\
-errorMessage {string}: the error message of the error code
+
+**<if succeeds\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type||"AdMob_Interstitial_OnLoaded"|
+
+**<if fails\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string "AdMob_Interstitial_OnLoadFailed"|
+|errorCode|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error code responsible for the failure\
+|errorMessage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error message of the error code
 
 **Replaces:**
 
@@ -91,20 +93,26 @@ AdMob_Interstitial_Show()
 **Triggers:**
 
 > [Social Async Event](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
->
->**<if succeeds\>**
->
->type: "AdMob_Interstitial_OnFullyShown"
->
->**<if fails\>**
->
->type: "AdMob_Interstitial_OnShowFailed"\
-errorCode {int}: the error code responsible for the failure\
-errorMessage {string}: the error message of the error code
->
->Upon being dismissed another event is triggered:
->
->type: "AdMob_Interstitial_OnDismissed"
+
+**<if succeeds\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|"AdMob_Interstitial_OnFullyShown"|
+
+**<if fails\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"AdMob_Interstitial_OnShowFailed"|
+|errorCode|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error code responsible for the failure|
+|errorMessage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error message of the error code|
+
+Upon being dismissed another event is triggered:
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string "AdMob_Interstitial_OnDismissed"|
 
 **Replaces:**
 

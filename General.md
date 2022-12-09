@@ -27,7 +27,11 @@ AdMob_Initialize()
 
 **Triggers:**
 
-> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) (type: "AdMob_OnInitialized")
+> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+|Key|Type|Description|
+|---|---|---|
+|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)| The string "AdMob_OnInitialized"
 
 **Replaces:**
 

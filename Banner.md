@@ -40,16 +40,21 @@ AdMob_Banner_Create(banner_type, bottom)
 **Triggers:**
 
 > [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
->
->**<if succeeds\>**
->
->type: "AdMob_Banner_OnLoaded"
->
->**<if fails\>**
->
->type: "AdMob_Banner_OnLoadFailed"\
-errorCode {[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error code responsible for the failure\
-errorMessage {[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error message of the error code
+
+
+**<if succeeds\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the string "AdMob_Banner_OnLoaded"|
+
+**<if fails\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the string "AdMob_Banner_OnLoadFailed"|
+|errorCode|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error code responsible for the failure|
+|errorMessage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
 
 **Replaces:**
 

@@ -35,16 +35,20 @@ AdMob_RewardedInterstitial_Load()
 **Triggers:**
 
 > [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
->
->**<if succeeds\>**
->
->type: "AdMob_RewardedVideo_OnLoaded"
->
->**<if fails\>**
->
->type: "AdMob_RewardedVideo_OnLoadFailed"\
-errorCode {[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error code responsible for the failure\
-errorMessage {[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error message of the error code
+
+**<if succeeds\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the string "AdMob_RewardedVideo_OnLoaded"|
+
+**<if fails\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string"AdMob_RewardedVideo_OnLoadFailed"|
+|errorCode|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error code responsible for the failure|
+|errorMessage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error message of the error code|
 
 ## AdMob_RewardedInterstitial_IsLoaded
 
@@ -77,21 +81,29 @@ AdMob_RewardedInterstitial_Show()
 **Triggers:**
 
 > Social Async Event
->
->**<if succeeds\>**
->
->type: "AdMob_RewardedInterstitial_OnFullyShown"
->
->**<if fails\>**
->
->type: "AdMob_RewardedInterstitial_OnShowFailed"\
-errorCode {[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error code responsible for the failure\
-errorMessage {[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)}: the error message of the error code\
->
->Upon being **dismissed** another event is triggered:
->
->type: "AdMob_RewardedInterstitial_OnDismissed"
->
->**<if reward time reached\>**
->
->type: "AdMob_RewardedInterstitial_OnReward"
+
+**<if succeeds\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string "AdMob_RewardedInterstitial_OnFullyShown"|
+
+**<if fails\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string "AdMob_RewardedInterstitial_OnShowFailed"|
+|errorCode|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error code responsible for the failure|
+|errorMessage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
+
+Upon being **dismissed** another event is triggered:
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the string "AdMob_RewardedInterstitial_OnDismissed"|
+
+**<if reward time reached\>**
+
+|Key|Type|Description|
+|---|---|---|
+|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|"AdMob_RewardedInterstitial_OnReward"|
