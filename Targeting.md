@@ -1,5 +1,15 @@
 # Targeting
 
+## Functions
+
+* [AdMob_Targeting_COPPA](#admob_targeting_coppa)
+* [AdMob_Targeting_UnderAge](#admob_targeting_underage)
+* [AdMob_Targeting_MaxAdContentRating](#admob_targeting_maxadcontentrating)
+
+<br />
+
+---
+
 ## AdMob_Targeting_COPPA
 
 Toggles on/off ads for children. This function should be called BEFORE calling [AdMob_Initialize](AdMob_Initialize).

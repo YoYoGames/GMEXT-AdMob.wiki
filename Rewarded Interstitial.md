@@ -1,5 +1,16 @@
 # Rewarded Interstitial Functions
 
+## Functions
+
+* [AdMob_RewardedInterstitial_Init](#admob_rewardedinterstitial_init)
+* [AdMob_RewardedInterstitial_Load](#admob_rewardedinterstitial_load-updated)
+* [AdMob_RewardedInterstitial_IsLoaded](#admob_rewardedinterstitial_isloaded)
+* [AdMob_RewardedInterstitial_Show](#admob_rewardedinterstitial_show-updated)
+
+<br />
+
+---
+
 ## AdMob_RewardedInterstitial_Init
 
 This is a required initialization if you want to use rewarded interstitial ads. Allows you to set up the unique string id for rewarded interstitial ads.

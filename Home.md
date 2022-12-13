@@ -1,6 +1,6 @@
 # AdMob
 
-This is the AdMob extension which provides functionality to developers to add Google ads to their game. In this wiki you can find the full available API documentation and guides necessary to get started.
+This is the AdMob extension which provides functionality to developers to add Google Ads to their game. In this wiki you can find the full available API documentation and guides necessary to get started.
 
 ## Extension’s Features
 
@@ -21,6 +21,8 @@ This is the AdMob extension which provides functionality to developers to add Go
 Before you start using this extension make sure to follow our [Setup](Setup) guide. Which will get you up and running.
 
 To get started using this extension, follow the [Quick Start Guide](Quick%20Start%20Guide).
+
+For the recommended workflow see the [Workflow](Workflow) page.
 
 ## Modules
 

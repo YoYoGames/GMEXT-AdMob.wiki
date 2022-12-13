@@ -1,5 +1,16 @@
 # Interstitial Functions
 
+** Functions
+
+* [AdMob_Interstitial_Init](#admob_interstitial_init)
+* [AdMob_Interstitial_Load](#admob_interstitial_load-updated)
+* [AdMob_Interstitial_IsLoaded](#admob_interstitial_isloaded)
+* [AdMob_Interstitial_Show](#admob_interstitial_show-updated)
+
+<br />
+
+---
+
 ## AdMob_Interstitial_Init
 
 This is a required initialization if you want to use interstitial ads. Allows you to set up the unique string id for interstitial ads.

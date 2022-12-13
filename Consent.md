@@ -1,5 +1,19 @@
 # Consent
 
+## Functions
+
+* [AdMob_Consent_RequestInfoUpdate](#admob_consent_requestinfoupdate-updated)
+* [AdMob_Consent_GetStatus](#admob_consent_getstatus)
+* [AdMob_Consent_GetType](#admob_consent_gettype)
+* [AdMob_Consent_IsFormAvailable](#admob_consent_isformavailable)
+* [AdMob_Consent_Load](#admob_consent_load-updated)
+* [AdMob_Consent_Show](#admob_consent_show)
+* [AdMob_Consent_Reset](#admob_consent_reset)
+
+<br />
+
+---
+
 ## AdMob_Consent_RequestInfoUpdate [UPDATED]
 
 Allows to set the mode of the consent request being used. This function allows you to debug different regions and EEA and NON-EEA and should be passed in as a 'AdMob_Consent_Mode_*' constant. This function should be called before [AdMob_Consent_GetStatus](#admob_consent_getstatus) and [AdMob_Consent_GetType](#admob_consent_gettype) in order to get the correct output from both functions.

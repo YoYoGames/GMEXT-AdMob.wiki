@@ -1,5 +1,20 @@
 # Banner Functions
 
+## Functions
+
+* [AdMob_Banner_Init](#admob_banner_init)
+* [AdMob_Banner_Create](#admob_banner_create-updated)
+* [AdMob_Banner_Move](#admob_banner_move)
+* [AdMob_Banner_Remove](#admob_banner_remove)
+* [AdMob_Banner_Show](#admob_banner_show)
+* [AdMob_Banner_Hide](#admob_banner_hide)
+* [AdMob_Banner_GetWidth](#admob_banner_getwidth)
+* [AdMob_Banner_GetHeight](#admob_banner_getheight)
+
+<br />
+
+---
+
 ## AdMob_Banner_Init
 
 This is a required initialization if you want to use banner ads. Allows to set up the unique string id for banner ads.

@@ -1,5 +1,14 @@
 # Settings Functions
 
+## Functions
+
+* [AdMob_Settings_SetMuted](#admob_settings_setmuted)
+* [AdMob_Settings_SetVolume](#admob_settings_setvolume)
+
+<br />
+
+---
+
 ## AdMob_Settings_SetMuted
 
 This method provides control over muting the sound when playing rewarded video ads. This method will trigger a reload of the current Interstitial and RewardedVideo ads.

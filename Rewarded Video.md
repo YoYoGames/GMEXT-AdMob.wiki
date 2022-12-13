@@ -1,5 +1,16 @@
 # Rewarded Video Functions
 
+## Functions
+
+* [AdMob_RewardedVideo_Init](#admob_rewardedvideo_init)
+* [AdMob_RewardedVideo_Load](#admob_rewardedvideo_load-updated)
+* [AdMob_RewardedVideo_IsLoaded](#admob_rewardedvideo_isloaded)
+* [AdMob_RewardedVideo_Show](#admob_rewardedvideo_show-updated)
+
+<br />
+
+---
+
 ## AdMob_RewardedVideo_Init
 
 This is a required initialization if you want to use rewarded video ads. Allows you to set up the unique string id for rewarded videos ads.
