@@ -1,6 +1,6 @@
 # Interstitial Functions
 
-** Functions
+## Functions
 
 * [AdMob_Interstitial_Init](#admob_interstitial_init)
 * [AdMob_Interstitial_Load](#admob_interstitial_load-updated)
