@@ -146,7 +146,8 @@ This new version of the AdMob extension allows the developer to target ads to a 
 In previous versions the developer could mark a user as underage ads using the following function:
 
 ```gml
-// The function below classifies users as under age and only non-personalised // ads can be shown, regardless of any other setting, and the consent form
+// The function below classifies users as under age and only non-personalised
+// ads can be shown, regardless of any other setting, and the consent form
 // will not be shown.
 GoogleMobileAds_ConsentSetUserUnderAge(true);
 ```
