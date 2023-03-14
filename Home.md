@@ -10,10 +10,12 @@ This is the AdMob extension which provides functionality to developers to add Go
   * Under-age
   * Children
   * Max Rating system
-* Use 3 distinct types of ads:
+* Use 5 distinct types of ads:
   * Banners (7 different banner types)
   * Interstitial
   * RewardedVideos
+  * RewardedInterstitial
+  * AppOpenAd
 * Allows ad volume control (including mute toggle)
 
 ## Guides
@@ -35,6 +37,7 @@ The following are the available modules from the AdMob API:
 * [Interstitial](Interstitial)
 * [Rewarded Video](Rewarded%20Video)
 * [Rewarded Interstitial](Rewarded%20Interstitial)
+* [App Open Ad](App%20Open%20Ad)
 
 ## Constants
 
