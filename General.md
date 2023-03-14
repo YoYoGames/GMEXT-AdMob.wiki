@@ -66,7 +66,7 @@ GoogleMobileAds_ConsentDebugAddDevice(id)
 
 ## AdMob_IsShowingAd
 
-This function return whether or not the extension is currently displaying an ad or not. This function can be used to pause your game and return from pause once the ad has finished displaying.
+This function returns whether or not the extension is currently displaying an ad or not. This function can be used to pause your game and return from pause once the ad has finished displaying.
 
 **Syntax:**
 
