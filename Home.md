@@ -37,7 +37,7 @@ The following are the available modules from the AdMob API:
 * [Interstitial](Interstitial)
 * [Rewarded Video](Rewarded%20Video)
 * [Rewarded Interstitial](Rewarded%20Interstitial)
-* [App Open Ad](App%20Open%20Ad)
+* [App Open Ad](App%20Open%20Ad) [NEW]
 
 ## Constants
 
