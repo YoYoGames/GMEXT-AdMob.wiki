@@ -2,7 +2,7 @@
 
 ## Functions
 
-* [AdMob_AppOpenAd_Init](#admob_appopenad_init-new))
+* [AdMob_AppOpenAd_Init](#admob_appopenad_init-new)
 * [AdMob_AppOpenAd_Load](#admob_appopenad_load-new)
 * [AdMob_AppOpenAd_IsLoaded](#admob_appopenad_isloaded-new)
 * [AdMob_AppOpenAd_Show](#admob_appopenad_show-new)
