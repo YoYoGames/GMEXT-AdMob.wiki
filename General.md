@@ -6,6 +6,7 @@ Some of the provided functions generate **[Social Async](https://manual.yoyogame
 
 * [AdMob_Initialize](AdMob_Initialize)
 * [AdMob_SetTestDeviceId](AdMob_SetTestDeviceId)
+* [AdMob_IsShownAd](AdMob_IsShownAd-new)
 
 <br />
 
@@ -39,6 +40,8 @@ AdMob_Initialize()
 GoogleMobileAds_Init(interstitialId, applicationId)
 ```
 
+<br />
+
 ## AdMob_SetTestDeviceId
 
 This function tells the app to use test ads instead of “live” ads, essential for testing whether your ads work without generating potentially fraudulent click-throughs. This function should be called BEFORE calling [AdMob_Initialize](AdMob_Initialize).
@@ -58,5 +61,21 @@ AdMob_SetTestDeviceId()
 ```gml
 GoogleMobileAds_ConsentDebugAddDevice(id)
 ```
+
+<br />
+
+## AdMob_IsShowingAd
+
+This function return whether or not the extension is currently displaying an ad or not. This function can be used to pause your game and return from pause once the ad has finished displaying.
+
+**Syntax:**
+
+```gml
+AdMob_IsShowingAd()
+```
+
+**Returns:**
+
+> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) 1 if an ad is being shown; 0 otherwise
 
 ---
