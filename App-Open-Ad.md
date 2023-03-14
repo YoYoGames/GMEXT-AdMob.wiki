@@ -29,6 +29,8 @@ AdMob_AppOpenAdd_Init(ad_id)
 
 > N/A
 
+<br />
+
 ## AdMob_AppOpenAd_Load [NEW]
 
 This function should be called when you want to load an application open ad. Calling it will send a request to the ad server to provide an opening ad, which will then be loaded into the app for display. This function does not show the ad, just stores it in memory ready for showing. If you do not call this function before trying to show an ad, nothing will be shown. Note that you can check whether an application open ad is loaded or not using the function [AdMob_AppOpenAdd_IsLoaded](AdMob_AppOpenAdd_IsLoaded).
@@ -65,6 +67,8 @@ AdMob_AppOpenAd_Load(orientation)
 |errorCode|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error code responsible for the failure|
 |errorMessage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error message of the error code|
 
+<br />
+
 ## AdMob_AppOpenAd_IsLoaded [NEW]
 
 This function will return whether the application open ad has been loaded or not.
@@ -78,6 +82,8 @@ AdMob_AppOpenAd_IsLoaded()
 **Returns:**
 
 > [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) 1 if ad is loaded; 0 if ad is not loaded
+
+<br />
 
 ## AdMob_AppOpenAd_Show [NEW]
 
