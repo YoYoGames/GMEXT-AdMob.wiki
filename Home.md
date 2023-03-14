@@ -22,7 +22,7 @@ This is the AdMob extension which provides functionality to developers to add Go
 
 Before you start using this extension make sure to follow our [Setup](Setup) guide. Which will get you up and running.
 
-To get started using this extension, follow the [Quick Start Guide](Quick%20Start%20Guide).
+To get started using this extension, follow the [Quick Start Guide](Quick-Start-Guide).
 
 For the recommended workflow see the [Workflow](Workflow) page.
 
@@ -35,9 +35,9 @@ The following are the available modules from the AdMob API:
 * [Targeting](Targeting)
 * [Banner](Banner)
 * [Interstitial](Interstitial)
-* [Rewarded Video](Rewarded%20Video)
-* [Rewarded Interstitial](Rewarded%20Interstitial)
-* [App Open Ad](App%20Open%20Ad) [NEW]
+* [Rewarded Video](Rewarded-Video)
+* [Rewarded Interstitial](Rewarded-Interstitial)
+* [App Open Ad](App-Open-Ad) [NEW]
 
 ## Constants
 
