@@ -30,7 +30,7 @@ For the recommended workflow see the [Workflow](Workflow) page.
 
 The following are the available modules from the AdMob API:
 
-* [General](General)
+* [General](General) [UPDATED]
 * [Consent](Consent)
 * [Targeting](Targeting)
 * [Banner](Banner)
