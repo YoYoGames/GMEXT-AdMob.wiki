@@ -8,7 +8,6 @@ This module offers a collection of functions designed to address specific tasks 
 
 * [AdMob_Initialize](general#admob_initialize)
 * [AdMob_SetTestDeviceId](general#admob_settestdeviceid)
-* [AdMob_Enable_PaidEvent](general#admob_enable_paidevent)
 
 <br>
 
@@ -59,58 +58,6 @@ This function tells the app to use test ads instead of “live” ads, essential
 **Returns:**
 
 > N/A
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# AdMob_Enable_PaidEvent
-
-Enable the paid load callbacks, NOTE: You should enable this feature in your console too https://support.google.com/admob/answer/11322405
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_Enable_PaidEvent(value)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|value|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-|Key|Type|Description|
-|----|----|----|
-|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_onPaidEvent"`|
-|mediation_adapter_class_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The mediation adapter class name of the ad network that loaded the ad.|
-|unit_id|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|identifier of the ad|
-|ad_type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|'Banner","Interstitial","Rewarded","RewardedInterstitial" or "AppOpen"|
-|micros|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The ad's value in micro-units, where 1,000,000 micro-units equal one unit of the currency.|
-|currency_code|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value's ISO 4217 currency code.|
-|precision|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The precision type of the reported ad value.|
-|ad_source_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Gets the ad source representing the specific ad network that serves the impression. For campaigns, Mediated House Ads is returned for a mediated ads campaign goal type, and Reservation Campaign is returned for impression and click goal types. See Ad sources for the list of possible ad source names when an ad network serves the ad.|
-|ad_source_id|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Gets the ad source ID associated with this adapter response. For campaigns, 6060308706800320801 is returned for a mediated ads campaign goal type, and 7068401028668408324 is returned for impression and click goal types. See Ad sources for the list of possible ad source IDs when an ad network serves the ad.|
-|ad_source_instance_name|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Gets the ad source instance name associated with this adapter response.|
-|ad_source_instance_id|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Gets the ad source instance ID associated with this adapter response.|
 
 <br>
 
