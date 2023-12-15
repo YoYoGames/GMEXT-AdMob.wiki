@@ -41,6 +41,7 @@ The following are the available modules from the AdMob API:
 * [Rewarded Video](reward_video)
 * [Rewarded Interstitial](reward_interstitial)
 * [App Open](app_open)
+* [Constants](constants)
 
 <br>
 
