@@ -1,1 +1,1 @@
-YoYoGames 2023
+<p align="center">YoYoGames 2023</p>

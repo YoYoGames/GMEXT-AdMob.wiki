@@ -90,7 +90,7 @@ switch(async_load[? "type"])
 {
 	// AdMob_Consent_RequestInfoUpdate() succeeded
 	case "AdMob_Consent_OnRequestInfoUpdated":
-		
+
 		// Now we need to get the consent Status, this will tell us if we
 		// are required to ask the user for GDPR consent.
 		if (AdMob_Consent_GetStatus() == AdMob_Consent_Status_REQUIRED)
@@ -101,17 +101,17 @@ switch(async_load[? "type"])
 			// will also generate an ASYNC SOCIAL EVENT.
 			AdMob_Consent_Load();
 		break;
-	
+
 	// AdMob_Consent_RequestInfoUpdate() failed
 	case "AdMob_Consent_OnRequestInfoUpdateFailed":
 
 		// This means there was a problem while setting the consent
-		// mode. Here we can add some code to deal with it. 
+		// mode. Here we can add some code to deal with it.
 		break;
 
 	// AdMob_Consent_Load() succeeded
 	case "AdMob_Consent_OnLoaded":
-		
+
 		// We have successfully loaded the consent form and we are now
 		// ready to show it to the user (more info: AdMob_Consent_Show)
 		AdMob_Consent_Show();
@@ -121,7 +121,7 @@ switch(async_load[? "type"])
 	case "AdMob_Consent_OnLoadFailed":
 
 		// This means there was a problem while loading the consent
-		// form. Here we can add some code to deal with it. 
+		// form. Here we can add some code to deal with it.
 		break;
 
 	// AdMob_Consent_Show() succeeded and the user already answered it
@@ -132,7 +132,7 @@ switch(async_load[? "type"])
 		// get the obtained information (more info:
 		// AdMob_Consent_GetStatus and AdMob_Consent_GetType)
 		global.ConsentStatus = AdMob_Consent_GetStatus();
-		global.ConsentType = AdMob_Consent_GetType();  
+		global.ConsentType = AdMob_Consent_GetType();
 		break;
 }
 ```
@@ -216,10 +216,10 @@ switch(async_load[? "type"])
 {
 	// AdMob_Initialize() finished initializing the API
 	case "AdMob_OnInitialized":
-		
+
 		// Now that we are sure that the API was initialized we can create
 		// our new banner on the device display.
-		
+
 		// The function below will create a new banner of a given type,
 		// allowing the developer to also select the position of the
 		// banner (this can be either at the top or the bottom of the
@@ -232,7 +232,7 @@ switch(async_load[? "type"])
 	// AdMob_Banner_Create() succeeded
 	case "AdMob_Banner_OnLoaded":
 
-		// At this point we should now have a banner on the screen. 
+		// At this point we should now have a banner on the screen.
 		break;
 
 	// AdMob_Banner_Create() failed
@@ -240,7 +240,7 @@ switch(async_load[? "type"])
 
 		// At this point there was a problem while creating the banner.
 		// Here we can add some code to deal with it.
-		
+
 		// NOTE: Don’t try to create a banner here because it can lead to
 		// an infinite loop if the banner creation fails constantly.
 		break;
@@ -258,7 +258,7 @@ Even though not all old functions map perfectly into the new API, the following 
 * **AdMob_Interstitial_Init(...)** initializes the interstitial ads with a unique id.
 * **AdMob_Interstitial_Load()** replaces GoogleMobileAds_LoadInterstitial()
   * triggers the Social event “AdMob_Interstitial_OnLoaded” if load succeeds
-  * triggers the Social event “AdMob_Interstitial_OnLoadFailed” if load fails 
+  * triggers the Social event “AdMob_Interstitial_OnLoadFailed” if load fails
 * **AdMob_Interstitial_IsLoaded()** replaces GoogleMobileAds_InterstitialStatus()
 * **AdMob_Interstitial_Show()** replaces GoogleMobileAds_ShowInterstitial(...)
   * triggers the Social event “AdMob_Interstitial_OnFullyShown” if show succeeds
@@ -290,7 +290,7 @@ switch(async_load[? "type"])
 {
 	// AdMob_Initialize() finished initializing the API
 	case "AdMob_OnInitialized":
-		
+
 		// Now that we are sure that the API got initialized we can load
 		// a new interstitial ad.(more info: AdMob_Interstitial_Load).
 		// This function will generate an ASYNC SOCIAL EVENT.
@@ -313,7 +313,7 @@ switch(async_load[? "type"])
 
 		// At this point there was a problem while loading the
 		// interstitial ad. Here we can add some code to deal with it.
-		
+
 		// NOTE: Don’t try to reload the interstitial ad here because
 		// it can lead to an infinite loop.
 		break;
@@ -391,7 +391,7 @@ switch(async_load[? "type"])
 {
 	// AdMob_Initialize() finished initializing the API
 	case "AdMob_OnInitialized":
-		
+
 		// Now that we are sure that the API got initialized we can load
 		// a new rewarded video ad.(more info: AdMob_RewardedVideo_Load).
 		// This function will generate an ASYNC SOCIAL EVENT.
@@ -414,7 +414,7 @@ switch(async_load[? "type"])
 
 		// At this point there was a problem while loading the
 		// interstitial ad. Here we can add some code to deal with it.
-		
+
 		// NOTE: Don’t try to reload the interstitial ad here because
 		// it can lead to an infinite loop.
 		break;
@@ -501,7 +501,7 @@ switch(async_load[? "type"])
 {
 	// AdMob_Initialize() finished initializing the API
 	case "AdMob_OnInitialized":
-		
+
 		// Now that we are sure that the API got initialized we can load
 		// a new rewarded interstitial ad.
 		// (more info: AdMob_RewardedInterstitial_Load).
@@ -526,7 +526,7 @@ switch(async_load[? "type"])
 
 		// At this point there was a problem while loading the
 		// interstitial ad. Here we can add some code to deal with it.
-		
+
 		// NOTE: Don’t try to reload the interstitial ad here because
 		// it can lead to an infinite loop.
 		break;
@@ -567,4 +567,3 @@ switch(async_load[? "type"])
 
 }
 ```
-

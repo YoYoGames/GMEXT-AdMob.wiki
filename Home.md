@@ -1,4 +1,6 @@
-# AdMob
+<a id="top"></a>
+
+# **AdMob**
 
 This is the AdMob extension which provides functionality to developers to add Google Ads to their game. In this wiki you can find the full available API documentation and guides necessary to get started.
 
@@ -22,7 +24,7 @@ This is the AdMob extension which provides functionality to developers to add Go
 
 Before you start using this extension make sure to follow our [Setup](Setup) guide. Which will get you up and running.
 
-To get started using this extension, follow the [Quick Start Guide](Quick-Start-Guide).
+To get started using this extension, follow the [Quick Start Guide](quick_start_guide).
 
 For the recommended workflow see the [Workflow](Workflow) page.
 
@@ -30,15 +32,16 @@ For the recommended workflow see the [Workflow](Workflow) page.
 
 The following are the available modules from the AdMob API:
 
-* [General](General) [UPDATED]
-* [Consent](Consent)
-* [Targeting](Targeting)
-* [Banner](Banner)
-* [Interstitial](Interstitial)
-* [Rewarded Video](Rewarded-Video)
-* [Rewarded Interstitial](Rewarded-Interstitial)
-* [App Open Ad](App-Open-Ad) [NEW]
+* [General](general)
+* [Settings](settings)
+* [Consent](consent)
+* [Targeting](targeting)
+* [Banner](banner)
+* [Interstitial](interstitial)
+* [Rewarded Video](reward_video)
+* [Rewarded Interstitial](reward_interstitial)
+* [App Open](app_open)
 
-## Constants
+<br>
 
-All constants used by this extension are listed on the [Constants](Constants) page.
+---

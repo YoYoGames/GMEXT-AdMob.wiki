@@ -1,49 +1,51 @@
-# Constants
+<a id="top"></a>
 
-## Banner Type
+# **Constants**
 
-|Constant|Value|
-|---|---|
-|AdMob_Banner_NORMAL|0|
-|AdMob_Banner_LARGE|1|
-|AdMob_Banner_MEDIUM|2|
-|AdMob_Banner_FULL|3|
-|AdMob_Banner_LEADERBOARD|4|
-|AdMob_Banner_SMART|5|
-|AdMob_Banner_ADAPTIVE|6|
+The following are the available constanst to use with the AdMob API.
 
-## Content Rating
+## Constants
 
-|Constant|Value|
-|---|---|
-|AdMob_ContentRating_GENERAL|0|
-|AdMob_ContentRating_PARENTAL_GUIDANCE|1|
-|AdMob_ContentRating_TEEN|2|
-|AdMob_ContentRating_MATURE_AUDIENCE|3|
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
-## Consent Status
+* [AdMobErrors](constants#admoberrors)
 
-|Constant|Value|
-|---|---|
-|AdMob_Consent_Status_UNKNOWN|0|
-|AdMob_Consent_Status_NOT_REQUIRED|1|
-|AdMob_Consent_Status_REQUIRED|2|
-|AdMob_Consent_Status_OBTAINED|3|
+<br>
 
-## Consent Type
+---
 
-|Constant|Value|
-|---|---|
-|AdMob_Consent_Type_UNKNOWN|0|
-|AdMob_Consent_Type_NON_PERSONALIZED|1|
-|AdMob_Consent_Type_PERSONALIZED|2|
-|AdMob_Consent_Type_DECLINED|3|
+<p align="right"><a href="#top">Back To Top</a></p>
 
-## Consent Mode
+# AdMobErrors
 
-|Constant|Value|
-|---|---|
-|AdMob_Consent_Mode_DEBUG_GEOGRAPHY_DISABLED|0|
-|AdMob_Consent_Mode_DEBUG_GEOGRAPHY_EEA|1|
-|AdMob_Consent_Mode_DEBUG_GEOGRAPHY_NOT_EEA|2|
-|AdMob_Consent_Mode_PRODUCTION|3|
+These set of constants represent the values errors values that can return from the AdMob function calls.
+
+These constants are referenced by the following functions:
+
+* [AdMob_Banner_Create](banner#admob_banner_create)
+* [AdMob_Banner_Move](banner#admob_banner_move)
+* [AdMob_Banner_Show](banner#admob_banner_show)
+* [AdMob_Banner_Hide](banner#admob_banner_hide)
+* [AdMob_Banner_Remove](banner#admob_banner_remove)
+* [AdMob_Interstitial_Load](interstitial#admob_interstitial_load)
+* [AdMob_Interstitial_Show](interstitial#admob_interstitial_show)
+* [AdMob_RewardedVideo_Load](reward_video#admob_rewardedvideo_load)
+* [AdMob_RewardedVideo_Show](reward_video#admob_rewardedvideo_show)
+* [AdMob_RewardedInterstitial_Load](reward_interstitial#admob_rewardedinterstitial_load)
+* [AdMob_RewardedInterstitial_Show](reward_interstitial#admob_rewardedinterstitial_show)
+* [AdMob_AppOpenAd_Enable](app_open#admob_appopenad_enable)
+* [AdMob_AppOpenAd_Disable](app_open#admob_appopenad_disable)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`ADMOB_OK`|There were no errors.|
+|`ADMOB_ERROR_NOT_INITIALIZED`|The AdMob extension needs to be initialized prior to this call|
+|`ADMOB_ERROR_INVALID_AD_ID`|The provided ad unit id is not valid.|
+|`ADMOB_ERROR_AD_LIMIT_REACHED`|The limit of loaded ads for this specific type was reached.|
+|`ADMOB_ERROR_NO_ADS_LOADED`|There are no loaded ads to be shown for this specific type.|
+|`ADMOB_ERROR_NO_ACTIVE_BANNER_AD`|There is no active banner ad.|
+|`ADMOB_ERROR_ILLEGAL_CALL`|The call you are trying to execute is illegal (used for functions that need to be called prior to initialization).|
+
+<br>

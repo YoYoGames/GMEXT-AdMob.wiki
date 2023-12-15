@@ -1,46 +1,72 @@
-# Settings Functions
+<a id="top"></a>
+
+# **Settings**
 
 ## Functions
 
-* [AdMob_Settings_SetMuted](#admob_settings_setmuted)
-* [AdMob_Settings_SetVolume](#admob_settings_setvolume)
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-<br />
+* [AdMob_Settings_SetVolume](settings#admob_settings_setvolume)
+* [AdMob_Settings_SetMuted](settings#admob_settings_setmuted)
+
+<br>
 
 ---
 
-## AdMob_Settings_SetMuted
+<p align="right"><a href="#top">Back To Top</a></p>
 
-This method provides control over muting the sound when playing rewarded video ads. This method will trigger a reload of the current Interstitial and RewardedVideo ads.
-
-**Syntax:**
-
-```gml
-AdMob_Settings_SetMuted(enable)
-```
-
-|Argument|Type|Description|
-|---|---|---|
-|enable|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|true →  on; false → off|
-
-**Returns:**
-
-> N/A
-
-## AdMob_Settings_SetVolume
+# AdMob_Settings_SetVolume
 
 This method provides control over the sound’s loudness when playing rewarded video ads. This method will trigger a reload of the current Interstitial and RewardedVideo ads.
 
+<br>
+
 **Syntax:**
 
-```gml
-AdMob_Settings_SetVolume(amount)
-```
+> ```gml
+> AdMob_Settings_SetVolume(value)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|amount|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm) [0-1]|The amount to set the volume to.|
+|----|----|----|
+|value|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The amount to set the volume to.|
+
+<br>
 
 **Returns:**
 
 > N/A
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_Settings_SetMuted
+
+This method provides control over muting the sound when playing rewarded video ads. This method will trigger a reload of the current Interstitial and RewardedVideo ads.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> AdMob_Settings_SetMuted(value)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|value|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+<br>

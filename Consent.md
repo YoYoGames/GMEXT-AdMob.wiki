@@ -1,178 +1,261 @@
-# Consent
+<a id="top"></a>
+
+# **Consent**
 
 ## Functions
 
-* [AdMob_Consent_RequestInfoUpdate](#admob_consent_requestinfoupdate-updated)
-* [AdMob_Consent_GetStatus](#admob_consent_getstatus)
-* [AdMob_Consent_GetType](#admob_consent_gettype)
-* [AdMob_Consent_IsFormAvailable](#admob_consent_isformavailable)
-* [AdMob_Consent_Load](#admob_consent_load-updated)
-* [AdMob_Consent_Show](#admob_consent_show)
-* [AdMob_Consent_Reset](#admob_consent_reset)
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-<br />
+* [AdMob_Consent_RequestInfoUpdate](consent#admob_consent_requestinfoupdate)
+* [AdMob_Consent_GetStatus](consent#admob_consent_getstatus)
+* [AdMob_Consent_GetType](consent#admob_consent_gettype)
+* [AdMob_Consent_IsFormAvailable](consent#admob_consent_isformavailable)
+* [AdMob_Consent_Load](consent#admob_consent_load)
+* [AdMob_Consent_Show](consent#admob_consent_show)
+* [AdMob_Consent_Reset](consent#admob_consent_reset)
+
+<br>
 
 ---
 
-## AdMob_Consent_RequestInfoUpdate [UPDATED]
+<p align="right"><a href="#top">Back To Top</a></p>
 
-Allows to set the mode of the consent request being used. This function allows you to debug different regions and EEA and NON-EEA and should be passed in as a 'AdMob_Consent_Mode_*' constant. This function should be called before [AdMob_Consent_GetStatus](#admob_consent_getstatus) and [AdMob_Consent_GetType](#admob_consent_gettype) in order to get the correct output from both functions.
+# AdMob_Consent_RequestInfoUpdate
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+
+<br>
 
 **Syntax:**
 
-```gml
-AdMob_Consent_RequestInfoUpdate(testing)
-```
+> ```gml
+> AdMob_Consent_RequestInfoUpdate(mode)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|testing|[Consent Mode](Constants#consent-mode)|The consent mode to use|
+|----|----|----|
+|mode|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
 
 **Returns:**
 
 > N/A
 
+<br>
+
 **Triggers:**
 
-> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-**<If succeeds\>**
-|Key|Type|Description|
-|---|---|---|
-|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string "AdMob_Consent_OnRequestInfoUpdated"|
-
-**<If fails\>**
+> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
-|---|---|---|
-|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string "AdMob_Consent_OnRequestInfoUpdateFailed"|
-|errorCode|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error code responsible for the failure|
-|errorMessage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
+|----|----|----|
+|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_Consent_OnRequestInfoUpdated"`|
 
-## AdMob_Consent_GetStatus
+<br>
 
-Returns a constant representing the current status of the GDPR consent.
+|Key|Type|Description|
+|----|----|----|
+|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_Consent_OnRequestInfoUpdateFailed"`|
+|errorMessage|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
+|errorCode|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_Consent_GetStatus
+
+Allows to set the mode of the consent request being used. This function allows you to debug different regions and EEA and NON-EEA and should be passed in as a 'AdMob_Consent_Mode_*' constant. This function should be called before AdMob_Consent_GetStatus and AdMob_Consent_GetType in order to get the correct output from both functions.
+
+<br>
 
 **Syntax:**
 
-```gml
-AdMob_Consent_GetStatus()
-``` 
+> ```gml
+> AdMob_Consent_GetStatus()
+> ```
+
+<br>
 
 **Returns:**
 
-> [Consent status](Constants#consent-status) The current status of the GDPR consent for this application.
+> N/A
 
-**Notes:**
+<br>
 
-> If the status equals 'AdMob_Consent_Status_REQUIRED' then we need to ask the user for GDPR consent.
+<br>
 
-**Replaces:**
+---
 
-```gml
-GoogleMobileAds_ConsentUserInEEA()
-```
+<p align="right"><a href="#top">Back To Top</a></p>
 
-and adds extra functionality.
-
-## AdMob_Consent_GetType
+# AdMob_Consent_GetType
 
 Returns the answer given by the user to a previous GDPR consent request.
 
+<br>
+
 **Syntax:**
 
-```gml
-AdMob_Consent_GetType()
-```
+> ```gml
+> AdMob_Consent_GetType()
+> ```
+
+<br>
 
 **Returns:**
 
-> [Consent Type](Constants#consent-type) The constant representing the answer given by the user to the GDPR consent.
+> N/A
 
-## AdMob_Consent_IsFormAvailable
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_Consent_IsFormAvailable
 
 Checks whether or not the GDPR consent form is available on this device.
 
+<br>
+
 **Syntax:**
 
-```gml
-AdMob_Consent_IsFormAvailable()
-```
+> ```gml
+> AdMob_Consent_IsFormAvailable()
+> ```
+
+<br>
 
 **Returns:**
 
-> [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
-## AdMob_Consent_Load [UPDATED]
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_Consent_Load
 
 Loads the consent form into memory so it can be displayed to the user. If you do not call this function before trying to show the GDPR consent, nothing will be shown.
 
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+
+<br>
+
 **Syntax:**
 
-```gml
-AdMob_Consent_Load()
-```
+> ```gml
+> AdMob_Consent_Load()
+> ```
+
+<br>
 
 **Returns:**
 
 > N/A
 
+<br>
+
 **Triggers:**
 
-> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-**<if succeeds\>**
+> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
-|---|---|---|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|"AdMob_Consent_OnLoaded"|
+|----|----|----|
+|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_Consent_OnLoaded"`|
 
-**<if fails\>**
+<br>
 
 |Key|Type|Description|
-|---|---|---|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the string "AdMob_Consent_OnLoadFailed"|
-|errorCode|[int](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error code responsible for the failure|
-|errorMessage|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
+|----|----|----|
+|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_Consent_OnLoadFailed"`|
+|errorMessage|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
+|errorCode|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
 
-## AdMob_Consent_Show
+<br>
 
-Shows the consent form to the user. If you do not call the [AdMob_Consent_Load](AdMob_Consent_Load) function before trying to show the GDPR consent, nothing will be shown.
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_Consent_Show
+
+Shows the consent form to the user. If you do not call the AdMob_Consent_Load function before trying to show the GDPR consent, nothing will be shown.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+
+<br>
 
 **Syntax:**
 
-```gml
-AdMob_Consent_Show()
-```
+> ```gml
+> AdMob_Consent_Show()
+> ```
+
+<br>
 
 **Returns:**
 
 > N/A
 
+<br>
+
 **Triggers:**
 
-> [Social Async Event](https://manual.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) 
+> [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
-|---|---|---|
-|type|[string](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the string "AdMob_Consent_OnShown"|
+|----|----|----|
+|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_Consent_OnShown"`|
 
-**Replaces:**
+<br>
 
-```gml
-GoogleMobileAds_ConsentFormShow(privacyPolicyURL, personalisedAds, noPersonalisedAds, adFree)
-```
+|Key|Type|Description|
+|----|----|----|
+|type|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_Consent_OnShowFailed"`|
+|errorMessage|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
+|errorCode|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
 
-## AdMob_Consent_Reset
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_Consent_Reset
 
 This function resets the consent status flag.
 
+<br>
+
 **Syntax:**
 
-```gml
-AdMob_Consent_Reset()
-```
+> ```gml
+> AdMob_Consent_Reset()
+> ```
+
+<br>
 
 **Returns:**
 
 > N/A
+
+<br>
+
+<br>

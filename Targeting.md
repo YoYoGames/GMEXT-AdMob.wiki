@@ -1,65 +1,103 @@
-# Targeting
+<a id="top"></a>
+
+# **Targeting**
 
 ## Functions
 
-* [AdMob_Targeting_COPPA](#admob_targeting_coppa)
-* [AdMob_Targeting_UnderAge](#admob_targeting_underage)
-* [AdMob_Targeting_MaxAdContentRating](#admob_targeting_maxadcontentrating)
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-<br />
+* [AdMob_Targeting_COPPA](targeting#admob_targeting_coppa)
+* [AdMob_Targeting_UnderAge](targeting#admob_targeting_underage)
+* [AdMob_Targeting_MaxAdContentRating](targeting#admob_targeting_maxadcontentrating)
+
+<br>
 
 ---
 
-## AdMob_Targeting_COPPA
+<p align="right"><a href="#top">Back To Top</a></p>
 
-Toggles on/off ads for children. This function should be called BEFORE calling [AdMob_Initialize](AdMob_Initialize).
+# AdMob_Targeting_COPPA
+
+Toggles on/off ads for children. This function should be called BEFORE calling AdMob_Initialize.
+
+<br>
 
 **Syntax:**
 
-```gml
-AdMob_Targeting_COPPA(enable)
-```
+> ```gml
+> AdMob_Targeting_COPPA(COPPA)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|enable|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|true →  on; false → off; (default: false)|
+|----|----|----|
+|COPPA|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
 
 **Returns:**
 
 > N/A
 
-## AdMob_Targeting_UnderAge
+<br>
 
-Toggles on/off ads for under aged users. This function should be called BEFORE calling [AdMob_Initialize](AdMob_Initialize).
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_Targeting_UnderAge
+
+Toggles on/off ads for under aged users. This function should be called BEFORE calling AdMob_Initialize.
+
+<br>
 
 **Syntax:**
 
-```gml
-AdMob_Targeting_UnderAge(enable)
-```
+> ```gml
+> AdMob_Targeting_UnderAge(underAge)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|enable|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|true →  on; false → off; (default: false)|
+|----|----|----|
+|underAge|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
 
 **Returns:**
 
 > N/A
 
-## AdMob_Targeting_MaxAdContentRating
+<br>
 
-Allows for setting the maximum content rating of the ads to be displayed. This function should be called BEFORE calling [AdMob_Initialize](AdMob_Initialize).
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_Targeting_MaxAdContentRating
+
+Allows for setting the maximum content rating of the ads to be displayed. This function should be called BEFORE calling AdMob_Initialize.
+
+<br>
 
 **Syntax:**
 
-```gml
-AdMob_Targeting_MaxAdContentRating(maxRating)
-```
+> ```gml
+> AdMob_Targeting_MaxAdContentRating(contentRating)
+> ```
 
 |Argument|Type|Description|
-|---|---|---|
-|maxRating|[Content Rating](Constants#content-rating)|The content rating setting to use (default: AdMob_ContentRating_GENERAL)|
+|----|----|----|
+|contentRating|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+
+<br>
 
 **Returns:**
 
 > N/A
+
+<br>
+
+<br>
