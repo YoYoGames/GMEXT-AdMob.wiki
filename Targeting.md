@@ -20,6 +20,9 @@ This module offers a collection of functions designed to address specific tasks 
 
 Toggles on/off ads for children. This function should be called BEFORE calling AdMob_Initialize.
 
+> [!WARNING]
+> Should be called before [AdMob_Initialize](general#admob_initialize).
+
 <br>
 
 **Syntax:**
@@ -30,7 +33,7 @@ Toggles on/off ads for children. This function should be called BEFORE calling A
 
 |Argument|Type|Description|
 |----|----|----|
-|COPPA|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|COPPA|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
 
 <br>
 
@@ -50,6 +53,9 @@ Toggles on/off ads for children. This function should be called BEFORE calling A
 
 Toggles on/off ads for under aged users. This function should be called BEFORE calling AdMob_Initialize.
 
+> [!WARNING]
+> Should be called before [AdMob_Initialize](general#admob_initialize).
+
 <br>
 
 **Syntax:**
@@ -60,7 +66,7 @@ Toggles on/off ads for under aged users. This function should be called BEFORE c
 
 |Argument|Type|Description|
 |----|----|----|
-|underAge|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|underAge|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
 
 <br>
 
@@ -80,6 +86,9 @@ Toggles on/off ads for under aged users. This function should be called BEFORE c
 
 Allows for setting the maximum content rating of the ads to be displayed. This function should be called BEFORE calling AdMob_Initialize.
 
+> [!WARNING]
+> Should be called before [AdMob_Initialize](general#admob_initialize).
+
 <br>
 
 **Syntax:**
@@ -90,7 +99,7 @@ Allows for setting the maximum content rating of the ads to be displayed. This f
 
 |Argument|Type|Description|
 |----|----|----|
-|contentRating|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|contentRating|[AdMobContentRating](constants#admobcontentrating)||
 
 <br>
 

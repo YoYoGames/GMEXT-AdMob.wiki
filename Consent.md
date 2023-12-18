@@ -22,6 +22,8 @@ This module offers a collection of functions designed to address specific tasks 
 
 # AdMob_Consent_RequestInfoUpdate
 
+Requests a consent information update (this needs to be called prior to [AdMob_Consent_Load](consent#admob_consent_load))
+
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
@@ -34,7 +36,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|mode|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|mode|[AdMobConsentMode](constants#admobconsentmode)||
 
 <br>
 
@@ -72,6 +74,9 @@ This function operates asynchronously, which means that it does not immediately 
 
 Allows to set the mode of the consent request being used. This function allows you to debug different regions and EEA and NON-EEA and should be passed in as a 'AdMob_Consent_Mode_*' constant. This function should be called before AdMob_Consent_GetStatus and AdMob_Consent_GetType in order to get the correct output from both functions.
 
+> [!INFO]
+> Requires a previous call to [AdMob_Consent_RequestInfoUpdate](consent#admob_consent_requestinfoupdate)
+
 <br>
 
 **Syntax:**
@@ -84,7 +89,7 @@ Allows to set the mode of the consent request being used. This function allows y
 
 **Returns:**
 
-> N/A
+> [AdMobConsentStatus](constants#admobconsentstatus)
 
 <br>
 
@@ -110,7 +115,7 @@ Returns the answer given by the user to a previous GDPR consent request.
 
 **Returns:**
 
-> N/A
+> [AdMobConsentType](constants#admobconsenttype)
 
 <br>
 
@@ -149,6 +154,9 @@ Checks whether or not the GDPR consent form is available on this device.
 # AdMob_Consent_Load
 
 Loads the consent form into memory so it can be displayed to the user. If you do not call this function before trying to show the GDPR consent, nothing will be shown.
+
+> [!INFO]
+> Requires a previous call to [AdMob_Consent_RequestInfoUpdate](consent#admob_consent_requestinfoupdate)
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
@@ -195,6 +203,9 @@ This function operates asynchronously, which means that it does not immediately 
 # AdMob_Consent_Show
 
 Shows the consent form to the user. If you do not call the AdMob_Consent_Load function before trying to show the GDPR consent, nothing will be shown.
+
+> [!INFO]
+> Requires a previous call to [AdMob_Consent_Load](consent#admob_consent_load)
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 

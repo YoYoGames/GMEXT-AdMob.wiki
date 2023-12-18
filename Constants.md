@@ -9,6 +9,11 @@ The following are the available constanst to use with the AdMob API.
 This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
 * [AdMobErrors](constants#admoberrors)
+* [AdMobBanner](constants#admobbanner)
+* [AdMobContentRating](constants#admobcontentrating)
+* [AdMobConsentStatus](constants#admobconsentstatus)
+* [AdMobConsentType](constants#admobconsenttype)
+* [AdMobConsentMode](constants#admobconsentmode)
 
 <br>
 
@@ -47,5 +52,119 @@ These constants are referenced by the following functions:
 |`ADMOB_ERROR_NO_ADS_LOADED`|There are no loaded ads to be shown for this specific type.|
 |`ADMOB_ERROR_NO_ACTIVE_BANNER_AD`|There is no active banner ad.|
 |`ADMOB_ERROR_ILLEGAL_CALL`|The call you are trying to execute is illegal (used for functions that need to be called prior to initialization).|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMobBanner
+
+These set of constants represent the various types of available banners.
+
+<br>
+
+|Member|Description|
+|----|----|
+|`AdMob_Banner_NORMAL`|Normal sized banner (320x50 dp)|
+|`AdMob_Banner_LARGE`|Large sized banner (320x100 dp)|
+|`AdMob_Banner_MEDIUM`|IAB medium rectangle (300x250 dp)|
+|`AdMob_Banner_FULL`|IAB full-size banner (468x60 dp - tablets only)|
+|`AdMob_Banner_LEADERBOARD`|IAB leaderboard (728x90 dp - tablets only)|
+|`AdMob_Banner_SMART`|A dynamic size banner (deprecated, see `AdMob_Banner_ADAPTIVE`)|
+|`AdMob_Banner_ADAPTIVE`|A dynamically sized banner|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMobContentRating
+
+These set of constants represent the various types of possible content ratings for ads.
+
+These constants are referenced by the following functions:
+
+* [AdMob_Targeting_MaxAdContentRating](targeting#admob_targeting_maxadcontentrating)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`AdMob_ContentRating_GENERAL`|Content suitable for general audiences.|
+|`AdMob_ContentRating_PARENTAL_GUIDANCE`|Content suitable for most audiences with parental guidance.|
+|`AdMob_ContentRating_TEEN`|Content suitable for teen and older audiences.|
+|`AdMob_ContentRating_MATURE_AUDIENCE`|Content suitable only for mature audiences.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMobConsentStatus
+
+These set of constants represent the various consent status.
+
+These constants are referenced by the following functions:
+
+* [AdMob_Consent_GetStatus](consent#admob_consent_getstatus)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`AdMob_Consent_Status_UNKNOWN`|Consent status is unknown.|
+|`AdMob_Consent_Status_NOT_REQUIRED`|User consent not required.|
+|`AdMob_Consent_Status_REQUIRED`|User consent required but not yet obtained.|
+|`AdMob_Consent_Status_OBTAINED`|User consent obtained. Personalized vs non-personalized undefined.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMobConsentType
+
+These set of constants represent the given consent type.
+
+These constants are referenced by the following functions:
+
+* [AdMob_Consent_GetType](consent#admob_consent_gettype)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`AdMob_Consent_Type_UNKNOWN`|Consent type is unknown (before consent was requested).|
+|`AdMob_Consent_Type_NON_PERSONALIZED`|Consent was given for non-personalized ads.|
+|`AdMob_Consent_Type_PERSONALIZED`|Consent was given for personalized ads.|
+|`AdMob_Consent_Type_DECLINED`|Consent was declined for any kind of ads.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMobConsentMode
+
+These set of constants represent the consent mode (these are used for testing porpuses).
+
+These constants are referenced by the following functions:
+
+* [AdMob_Consent_RequestInfoUpdate](consent#admob_consent_requestinfoupdate)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_DISABLED`|Debug geography disabled.|
+|`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_EEA`|Geography appears as in EEA for debug devices.|
+|`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_NOT_EEA`|Geography appears as not in EEA for debug devices.|
+|`AdMob_Consent_Mode_PRODUCTION`|Same as `AdMob_Consent_Mode_DEBUG_GEOGRAPHY_DISABLED`, used for production.|
 
 <br>
