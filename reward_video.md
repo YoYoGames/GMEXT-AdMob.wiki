@@ -6,6 +6,7 @@
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
+* [~~AdMob_RewardedVideo_Init~~ :no_entry:](reward_video#admob_rewardedvideo_init)
 * [AdMob_RewardedVideo_Set_AdUnit](reward_video#admob_rewardedvideo_set_adunit)
 * [AdMob_RewardedVideo_Free_Load_Instances](reward_video#admob_rewardedvideo_free_load_instances)
 * [AdMob_RewardedVideo_Max_Instances](reward_video#admob_rewardedvideo_max_instances)
@@ -13,6 +14,46 @@ This module offers a collection of functions designed to address specific tasks 
 * [AdMob_RewardedVideo_Show](reward_video#admob_rewardedvideo_show)
 * [AdMob_RewardedVideo_IsLoaded](reward_video#admob_rewardedvideo_isloaded)
 * [AdMob_RewardedVideo_Instances_Count](reward_video#admob_rewardedvideo_instances_count)
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_RewardedVideo_Init
+
+> :no_entry: This function was **deprecated** with version 1.3.0.
+
+Initializes the target identifier for rewarded video ad functions.
+> [!NOTE]
+> Please refer to [AdMob_RewardedVideo_Set_AdUnit](reward_video#admob_rewardedvideo_set_adunit) for more information.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> AdMob_RewardedVideo_Init(adUnitId)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|adUnitId|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - :no_entry: This function was **deprecated**.
+
+<br>
 
 <br>
 
@@ -41,6 +82,12 @@ Set the target identifier for rewarded video functions, Rewarded video funcitons
 **Returns:**
 
 > N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 
@@ -74,6 +121,12 @@ Release Rewarded Video load instances (passing -1 will free all the loaded insta
 
 <br>
 
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
+
+<br>
+
 <br>
 
 ---
@@ -101,6 +154,12 @@ Set the max number of Rewarded Video load instances, this allow present consecut
 **Returns:**
 
 > N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 
@@ -275,6 +334,12 @@ Return the number of Rewarded video load instances are ready.
 **Returns:**
 
 > [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 

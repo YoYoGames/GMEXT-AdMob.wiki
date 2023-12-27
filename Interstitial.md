@@ -6,6 +6,7 @@
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
+* [~~AdMob_Interstitial_Init~~ :no_entry:](interstitial#admob_interstitial_init)
 * [AdMob_Interstitial_Set_AdUnit](interstitial#admob_interstitial_set_adunit)
 * [Admob_Interstitial_Free_Load_Instances](interstitial#admob_interstitial_free_load_instances)
 * [Admob_Interstitial_Max_Instances](interstitial#admob_interstitial_max_instances)
@@ -13,6 +14,46 @@ This module offers a collection of functions designed to address specific tasks 
 * [AdMob_Interstitial_Show](interstitial#admob_interstitial_show)
 * [AdMob_Interstitial_IsLoaded](interstitial#admob_interstitial_isloaded)
 * [AdMob_Interstitial_Instances_Count](interstitial#admob_interstitial_instances_count)
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_Interstitial_Init
+
+> :no_entry: This function was **deprecated** with version 1.3.0.
+
+Initializes the target identifier for interstitial ad functions.
+> [!NOTE]
+> Please refer to [AdMob_Interstitial_Set_AdUnit](interstitial#admob_interstitial_set_adunit) for more information.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> AdMob_Interstitial_Init(adUnitId)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|adUnitId|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - :no_entry: This function was **deprecated**.
+
+<br>
 
 <br>
 
@@ -41,6 +82,12 @@ Set the target identifier for interstitial functions, Interstitials functions al
 **Returns:**
 
 > N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 
@@ -74,6 +121,12 @@ Release Interstitial load instances (passing -1 will free all the loaded instanc
 
 <br>
 
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
+
+<br>
+
 <br>
 
 ---
@@ -101,6 +154,12 @@ Set the max number of Interstitial load instances, this allow present consecutiv
 **Returns:**
 
 > N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 
@@ -266,6 +325,12 @@ Return the number of Interstitial load instances are ready.
 **Returns:**
 
 > [Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 

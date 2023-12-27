@@ -6,6 +6,7 @@
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
+* [~~AdMob_Banner_Init~~ :no_entry:](banner#admob_banner_init)
 * [AdMob_Banner_Set_AdUnit](banner#admob_banner_set_adunit)
 * [AdMob_Banner_Create](banner#admob_banner_create)
 * [AdMob_Banner_GetWidth](banner#admob_banner_getwidth)
@@ -21,9 +22,49 @@ This module offers a collection of functions designed to address specific tasks 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# AdMob_Banner_Init
+
+> :no_entry: This function was **deprecated** with version 1.3.0.
+
+Initializes the target identifier for banner functions.
+> [!NOTE]
+> Please refer to [AdMob_Banner_Set_AdUnit](banner#admob_banner_set_adunit) for more information.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> AdMob_Banner_Init(adUnitId)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|adUnitId|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - :no_entry: This function was **deprecated**.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # AdMob_Banner_Set_AdUnit
 
-Set the target identifier for banner functions, Banner funcitons DOESN'T allow multiple identifiers
+Set the target identifier for banner functions, Banner funcitons DOESN'T allow multiple preloaded identifiers.
 
 <br>
 
@@ -42,6 +83,12 @@ Set the target identifier for banner functions, Banner funcitons DOESN'T allow m
 **Returns:**
 
 > N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 

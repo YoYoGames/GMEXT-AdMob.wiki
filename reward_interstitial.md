@@ -6,6 +6,7 @@
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
+* [~~AdMob_RewardedInterstitial_Init~~ :no_entry:](reward_interstitial#admob_rewardedinterstitial_init)
 * [AdMob_RewardedInterstitial_Set_AdUnit](reward_interstitial#admob_rewardedinterstitial_set_adunit)
 * [AdMob_RewardedInterstitial_Free_Load_Instances](reward_interstitial#admob_rewardedinterstitial_free_load_instances)
 * [AdMob_RewardedInterstitial_Max_Instances](reward_interstitial#admob_rewardedinterstitial_max_instances)
@@ -13,6 +14,46 @@ This module offers a collection of functions designed to address specific tasks 
 * [AdMob_RewardedInterstitial_Show](reward_interstitial#admob_rewardedinterstitial_show)
 * [AdMob_RewardedInterstitial_IsLoaded](reward_interstitial#admob_rewardedinterstitial_isloaded)
 * [AdMob_RewardedInterstitial_Instances_Count](reward_interstitial#admob_rewardedinterstitial_instances_count)
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_RewardedInterstitial_Init
+
+> :no_entry: This function was **deprecated** with version 1.3.0.
+
+Initializes the target identifier for rewarded interstitial ad functions.
+> [!NOTE]
+> Please refer to [AdMob_RewardedInterstitial_Set_AdUnit](reward_interstitial#admob_rewardedinterstitial_set_adunit) for more information.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> AdMob_RewardedInterstitial_Init(adUnitId)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|adUnitId|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - :no_entry: This function was **deprecated**.
+
+<br>
 
 <br>
 
@@ -41,6 +82,12 @@ Set the target identifier for rewarded interstitial functions, Rewarded intersti
 **Returns:**
 
 > N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 
@@ -74,6 +121,12 @@ Release Rewarded Interstitial load instances (passing -1 will free all the loade
 
 <br>
 
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
+
+<br>
+
 <br>
 
 ---
@@ -101,6 +154,12 @@ Set the max number of Rewarded Insterstitials load instances, this allow present
 **Returns:**
 
 > N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 
@@ -275,6 +334,12 @@ Return the number of Rewarded Interstitial load instances are ready.
 **Returns:**
 
 > [Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 

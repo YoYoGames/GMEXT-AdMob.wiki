@@ -14,6 +14,7 @@ This module includes a set of predefined constants that can be utilized for vari
 * [AdMobConsentStatus](constants#admobconsentstatus)
 * [AdMobConsentType](constants#admobconsenttype)
 * [AdMobConsentMode](constants#admobconsentmode)
+* [AdMobAdValuePrecision](constants#admobadvalueprecision)
 
 <br>
 
@@ -52,6 +53,29 @@ These constants are referenced by the following functions:
 |`ADMOB_ERROR_NO_ADS_LOADED`|There are no loaded ads to be shown for this specific type.|
 |`ADMOB_ERROR_NO_ACTIVE_BANNER_AD`|There is no active banner ad.|
 |`ADMOB_ERROR_ILLEGAL_CALL`|The call you are trying to execute is illegal (used for functions that need to be called prior to initialization).|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMobAdValuePrecision
+
+These set of constants represent precision type of the reported ad value.
+
+These constants are referenced by the following functions:
+
+* [AdMob_Events_OnPaidEvent](general#admob_events_onpaidevent)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`ADMOB_ADVALUE_PRECISION_UNKNOWN`|An unknown precision type.|
+|`ADMOB_ADVALUE_PRECISION_ESTIMATED`|An ad value estimated from aggregated data.|
+|`ADMOB_ADVALUE_PRECISION_PRECISE`|The precise value paid for this ad.|
+|`ADMOB_ADVALUE_PRECISION_PUBLISHER_PROVIDED`|A publisher-provided ad value, such as manual CPMs in a mediation group.|
 
 <br>
 

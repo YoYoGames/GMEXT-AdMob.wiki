@@ -6,6 +6,7 @@
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
+* [~~AdMob_AppOpenAd_Init~~ :no_entry:](app_open#admob_appopenad_init)
 * [AdMob_AppOpenAd_Set_AdUnit](app_open#admob_appopenad_set_adunit)
 * [AdMob_AppOpenAd_Enable](app_open#admob_appopenad_enable)
 * [AdMob_AppOpenAd_Disable](app_open#admob_appopenad_disable)
@@ -17,9 +18,49 @@ This module offers a collection of functions designed to address specific tasks 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# AdMob_AppOpenAd_Init
+
+> :no_entry: This function was **deprecated** with version 1.3.0.
+
+Initializes the target identifier for app open ads functions.
+> [!NOTE]
+> Please refer to [AdMob_AppOpenAd_Set_AdUnit](app_open#admob_appopenad_set_adunit) for more information.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> AdMob_AppOpenAd_Init(adUnitId)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|adUnitId|[String](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - :no_entry: This function was **deprecated**.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # AdMob_AppOpenAd_Set_AdUnit
 
-Set the target identifier for app open ads functions, app open ads funcitons DOESN'T allow multiple identifiers.
+Set the target identifier for app open ads functions, app open ads funcitons doesn't allow multiple pre-loaded identifiers.
 
 <br>
 
@@ -38,6 +79,12 @@ Set the target identifier for app open ads functions, app open ads funcitons DOE
 **Returns:**
 
 > N/A
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 
@@ -106,6 +153,12 @@ This event is triggered is the awaited task succeeds.
 
 <br>
 
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
+
+<br>
+
 <br>
 
 ---
@@ -129,6 +182,12 @@ Disable show App Open Ads when game resume
 **Returns:**
 
 > [AdMobErrors](constants#admoberrors)
+
+<br>
+
+**Versioning:**
+
+* `1.3.0` - This function was **introduced**.
 
 <br>
 
