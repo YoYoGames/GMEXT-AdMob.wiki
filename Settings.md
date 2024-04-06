@@ -29,7 +29,7 @@ This method provides control over the sound’s loudness when playing rewarded v
 
 |Argument|Type|Description|
 |----|----|----|
-|value|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)|The amount to set the volume to.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The amount to set the volume to.|
 
 <br>
 
@@ -59,7 +59,7 @@ This method provides control over muting the sound when playing rewarded video a
 
 |Argument|Type|Description|
 |----|----|----|
-|value|[Real](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
 
 <br>
 

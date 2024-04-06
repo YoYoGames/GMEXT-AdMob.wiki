@@ -33,7 +33,7 @@ Toggles on/off ads for children. This function should be called BEFORE calling A
 
 |Argument|Type|Description|
 |----|----|----|
-|COPPA|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|COPPA|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
 
 <br>
 
@@ -66,7 +66,7 @@ Toggles on/off ads for under aged users. This function should be called BEFORE c
 
 |Argument|Type|Description|
 |----|----|----|
-|underAge|[Boolean](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|underAge|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
 
 <br>
 
