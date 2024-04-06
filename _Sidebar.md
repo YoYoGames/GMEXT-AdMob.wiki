@@ -1,15 +1,23 @@
-* ### [AdMob](home)
-* ### [Setup](setup)
-* ### [Quick Start Guide](quick_start_guide)
-* ### [Workflow](workflow)
-* ### [Modules]()
-  * ### [General](general)
-  * ### [Consent](consent)
-  * ### [Targeting](targeting)
-  * ### [Banner](banner)
-  * ### [Interstitial](interstitial)
-  * ### [Rewarded Video](reward_video)
-  * ### [Rewarded Interstitial](reward_interstitial)
-  * ### [App Open Ad](app_open)
-  * ### [Settings](settings)
-  * ### [Constants](constants)
+## [AdMob Extension](home)
+
+### Guides
+
+ * [None](setup)
+ * [None](quick_start_guide)
+ * [None](workflow)
+
+### Modules
+
+ * [General](general)
+ * [Consent](consent)
+ * [Targeting](targeting)
+ * [Banner](banner)
+ * [Interstitial](interstitial)
+ * [Rewarded Video](reward_video)
+ * [Rewarded Interstitial](reward_interstitial)
+ * [App Open](app_open)
+ * [Settings](settings)
+
+### Extras
+
+ * [Constants](constants)
