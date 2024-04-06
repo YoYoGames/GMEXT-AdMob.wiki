@@ -22,11 +22,11 @@ This is the AdMob extension which provides functionality to developers to add Go
 
 ## Guides
 
-Before you start using this extension make sure to follow our [Setup](Setup) guide. Which will get you up and running.
+Before you start using this extension make sure to follow our [Setup](setup) guide. Which will get you up and running.
 
 To get started using this extension, follow the [Quick Start Guide](quick_start_guide).
 
-For the recommended workflow see the [Workflow](Workflow) page.
+For the recommended workflow see the [Workflow](workflow) page.
 
 ## Modules
 
