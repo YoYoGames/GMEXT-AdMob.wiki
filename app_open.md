@@ -1,6 +1,10 @@
 <a id="top"></a>
 
-# **App Open**
+# **App Open Ads**
+
+This module contains functions for App Open Ads.
+
+App open ads are a special ad format intended for publishers wishing to monetize their app load screens. App open ads can be closed at any time, and are designed to be shown when your users bring your app to the foreground.
 
 ## Functions
 
@@ -22,9 +26,11 @@ This module offers a collection of functions designed to address specific tasks 
 
 > :no_entry: This function was **deprecated** with version 1.3.0.
 
-Initializes the target identifier for app open ads functions.
+This function initialises the target identifier for app open ads functions.
+
 > [!NOTE]
-> Please refer to [AdMob_AppOpenAd_Set_AdUnit](app_open#admob_appopenad_set_adunit) for more information.
+>
+>  Please refer to [AdMob_AppOpenAd_Set_AdUnit](app_open#admob_appopenad_set_adunit) for more information.
 
 <br>
 
@@ -36,7 +42,11 @@ Initializes the target identifier for app open ads functions.
 
 |Argument|Type|Description|
 |----|----|----|
-|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the ad unit|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -60,7 +70,7 @@ Initializes the target identifier for app open ads functions.
 
 # AdMob_AppOpenAd_Set_AdUnit
 
-Set the target identifier for app open ads functions, app open ads funcitons doesn't allow multiple pre-loaded identifiers.
+This function sets the target identifier for app open ads functions. App open ad functions don't allow multiple pre-loaded identifiers.
 
 <br>
 
@@ -72,7 +82,11 @@ Set the target identifier for app open ads functions, app open ads funcitons doe
 
 |Argument|Type|Description|
 |----|----|----|
-|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the ad unit|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -96,7 +110,7 @@ Set the target identifier for app open ads functions, app open ads funcitons doe
 
 # AdMob_AppOpenAd_Enable
 
-Enable show App Open Ads when game resumes from background.
+This function enables show App Open Ads when the game resumes from background.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
@@ -110,7 +124,11 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|orientation|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|orientation|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The orientation to use (1 for portrait, 2 for landscape)|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -129,27 +147,27 @@ This event is triggered when the ad view is closed by the user.
 |Key|Type|Description|
 |----|----|----|
 |type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnDismissed"`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisment|
+|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
 
 <br>
 
-This event is triggered is the awaited task fails.
+This event is triggered if the awaited task fails.
 
 |Key|Type|Description|
 |----|----|----|
 |type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnShowFailed"`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisment|
+|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
 |errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
 |errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
 
 <br>
 
-This event is triggered is the awaited task succeeds.
+This event is triggered if the awaited task succeeds.
 
 |Key|Type|Description|
 |----|----|----|
 |type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnFullyShown"`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisment|
+|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
 
 <br>
 
@@ -167,7 +185,7 @@ This event is triggered is the awaited task succeeds.
 
 # AdMob_AppOpenAd_Disable
 
-Disable show App Open Ads when game resume
+This function disables showing of App Open Ads when the game resumes.
 
 <br>
 
@@ -176,6 +194,10 @@ Disable show App Open Ads when game resume
 > ```gml
 > AdMob_AppOpenAd_Disable()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -199,7 +221,7 @@ Disable show App Open Ads when game resume
 
 # AdMob_AppOpenAd_IsEnabled
 
-Return the true if app open ads are enabled. Otherwise return false.
+This function returns `true` if app open ads are enabled, `false` otherwise.
 
 <br>
 
@@ -208,6 +230,10 @@ Return the true if app open ads are enabled. Otherwise return false.
 > ```gml
 > AdMob_AppOpenAd_IsEnabled()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 

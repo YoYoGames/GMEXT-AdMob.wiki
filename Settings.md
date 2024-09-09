@@ -2,6 +2,8 @@
 
 # **Settings**
 
+This module contains functions related to AdMob settings.
+
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
@@ -17,7 +19,7 @@ This module offers a collection of functions designed to address specific tasks 
 
 # AdMob_Settings_SetVolume
 
-This method provides control over the sound’s loudness when playing rewarded video ads. This method will trigger a reload of the current Interstitial and RewardedVideo ads.
+This method provides control over the sound's loudness when playing rewarded video ads. This method will trigger a reload of the current Interstitial and RewardedVideo ads.
 
 <br>
 
@@ -29,7 +31,11 @@ This method provides control over the sound’s loudness when playing rewarded v
 
 |Argument|Type|Description|
 |----|----|----|
-|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The amount to set the volume to.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The amount to set the volume to (a value from 0 (muted) to 1.0 (full media volume). Defaults to 1.0)|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -59,7 +65,11 @@ This method provides control over muting the sound when playing rewarded video a
 
 |Argument|Type|Description|
 |----|----|----|
-|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|value|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to mute the sound|
+
+<br>
+
+ <br>
 
 <br>
 

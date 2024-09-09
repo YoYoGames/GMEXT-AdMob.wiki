@@ -4,7 +4,7 @@
 
 This is the AdMob extension which provides functionality to developers to add Google Ads to their game. In this wiki you can find the full available API documentation and guides necessary to get started.
 
-## Extension’s Features
+## Extension's Features
 
 * Enable test mode (development)
 * Request GDPR Consent
@@ -22,7 +22,7 @@ This is the AdMob extension which provides functionality to developers to add Go
 
 ## Guides
 
-Before you start using this extension make sure to follow our [Setup](setup) guide. Which will get you up and running.
+Before you start using this extension make sure to follow our [Setup](setup) guide that will get you up and running.
 
 To get started using this extension, follow the [Quick Start Guide](quick_start_guide).
 
@@ -40,7 +40,7 @@ The following are the available modules from the AdMob API:
 * [Interstitial](interstitial)
 * [Rewarded Video](reward_video)
 * [Rewarded Interstitial](reward_interstitial)
-* [App Open](app_open)
+* [App Open Ads](app_open)
 * [Constants](constants)
 
 <br>
