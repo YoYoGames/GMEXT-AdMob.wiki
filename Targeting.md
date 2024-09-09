@@ -60,7 +60,9 @@ This function toggles on/off ads for children.
 
 This function toggles on/off ads for under aged users.
 
-[[This function should be called before [AdMob_Initialize](general#admob_initialize).]]
+> [!WARNING]
+>
+>  This function should be called before [AdMob_Initialize](general#admob_initialize).
 
 <br>
 

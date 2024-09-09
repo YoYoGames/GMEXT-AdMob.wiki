@@ -44,7 +44,7 @@ This function initialises the target identifier for banner functions.
 
 |Argument|Type|Description|
 |----|----|----|
-|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)||
+|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ad unit ID|
 
 <br>
 

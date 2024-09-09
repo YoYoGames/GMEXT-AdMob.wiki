@@ -253,7 +253,7 @@ This event is triggered if the awaited task succeeds.
 
 # AdMob_RewardedInterstitial_Show
 
-This function will show the rewarded video ad, if one is available and loaded. You can check whether an ad has previously been loaded using the function [AdMob_RewardedInterstitial_IsLoaded](reward_interstitial#admob_rewardedinterstitial_isloaded).
+This function will show the next rewarded video ad, if one is available and loaded. You can check whether an ad has previously been loaded using the function [AdMob_RewardedInterstitial_IsLoaded](reward_interstitial#admob_rewardedinterstitial_isloaded).
 
 > [!NOTE]
 >
