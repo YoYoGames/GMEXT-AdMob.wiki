@@ -324,8 +324,12 @@ Enables or disables Restricted Data Processing (RDP) to comply with privacy regu
 **Syntax:**
 
 > ```gml
-> AdMob_Consent_Set_RDP()
+> AdMob_Consent_Set_RDP(enable)
 > ```
+
+|Argument|Type|Description|
+|----|----|----|
+|enable|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Set to `true` to enable RDP, or `false` to disable it.|
 
 <br>
 
