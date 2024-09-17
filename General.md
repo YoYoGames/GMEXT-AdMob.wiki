@@ -2,6 +2,8 @@
 
 # **General**
 
+This module contains general functions for working with AdMob.
+
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
@@ -18,7 +20,7 @@ This module offers a collection of functions designed to address specific tasks 
 
 # AdMob_Initialize
 
-This function initializes the Google AdMob API and should be called at the start of your game.
+This function initialises the Google AdMob API and should be called at the start of your game.
 
 <br>
 
@@ -27,6 +29,10 @@ This function initializes the Google AdMob API and should be called at the start
 > ```gml
 > AdMob_Initialize()
 > ```
+
+<br>
+
+ <br>
 
 <br>
 
@@ -44,7 +50,11 @@ This function initializes the Google AdMob API and should be called at the start
 
 # AdMob_SetTestDeviceId
 
-This function tells the app to use test ads instead of “live” ads, essential for testing whether your ads work without generating potentially fraudulent click-throughs. This function should be called BEFORE calling AdMob_Initialize.
+This function tells the app to use test ads instead of "live" ads, essential for testing whether your ads work without generating potentially fraudulent click-throughs.
+
+> [!NOTE]
+>
+>  This function should be called BEFORE calling [AdMob_Initialize](general#admob_initialize).
 
 <br>
 
@@ -56,9 +66,13 @@ This function tells the app to use test ads instead of “live” ads, essential
 
 <br>
 
+ <br>
+
+<br>
+
 **Returns:**
 
-> N/A
+> [AdMobErrors](constants#admoberrors)
 
 <br>
 
@@ -70,7 +84,11 @@ This function tells the app to use test ads instead of “live” ads, essential
 
 # AdMob_Events_OnPaidEvent
 
-Enable the paid load callbacks, NOTE: You should enable this feature in your console too https://support.google.com/admob/answer/11322405
+This function enables the paid load callbacks.
+
+> [!NOTE]
+>
+>  You should enable this feature in your console too https://support.google.com/admob/answer/11322405.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
@@ -84,7 +102,11 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Argument|Type|Description|
 |----|----|----|
-|enable|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|enable|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to enable paid load callbacks.|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -100,10 +122,10 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_OnPaidEvent"`|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"AdMob_OnPaidEvent"`|
 |mediation_adapter_class_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The mediation adapter class name of the ad network that loaded the ad.|
 |unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|identifier of the ad|
-|ad_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|'Banner","Interstitial","Rewarded","RewardedInterstitial" or "AppOpen"|
+|ad_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`'Banner"`, `"Interstitial"`, `"Rewarded"`, `"RewardedInterstitial"` or `"AppOpen"`|
 |micros|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ad's value in micro-units, where 1,000,000 micro-units equal one unit of the currency.|
 |currency_code|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value's ISO 4217 currency code.|
 |precision|[AdMobAdValuePrecision](constants#admobadvalueprecision)|The precision type of the reported ad value.|

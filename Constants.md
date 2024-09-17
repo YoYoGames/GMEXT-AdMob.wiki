@@ -2,7 +2,7 @@
 
 # **Constants**
 
-The following are the available constanst to use with the AdMob API.
+The following are the available constants to use with the AdMob API.
 
 ## Constants
 
@@ -10,6 +10,7 @@ This module includes a set of predefined constants that can be utilized for vari
 
 * [AdMobErrors](constants#admoberrors)
 * [AdMobBanner](constants#admobbanner)
+* [AdMobBannerAlignment](constants#admobbanneralignment)
 * [AdMobContentRating](constants#admobcontentrating)
 * [AdMobConsentStatus](constants#admobconsentstatus)
 * [AdMobConsentType](constants#admobconsenttype)
@@ -24,11 +25,13 @@ This module includes a set of predefined constants that can be utilized for vari
 
 # AdMobErrors
 
-These set of constants represent the values errors values that can return from the AdMob function calls.
+This set of constants represents the error values that can be returned from the AdMob function calls.
 
 These constants are referenced by the following functions:
 
+* [AdMob_SetTestDeviceId](general#admob_settestdeviceid)
 * [AdMob_Banner_Create](banner#admob_banner_create)
+* [AdMob_Banner_Create_Ext](banner#admob_banner_create_ext)
 * [AdMob_Banner_Move](banner#admob_banner_move)
 * [AdMob_Banner_Show](banner#admob_banner_show)
 * [AdMob_Banner_Hide](banner#admob_banner_hide)
@@ -41,6 +44,8 @@ These constants are referenced by the following functions:
 * [AdMob_RewardedInterstitial_Show](reward_interstitial#admob_rewardedinterstitial_show)
 * [AdMob_AppOpenAd_Enable](app_open#admob_appopenad_enable)
 * [AdMob_AppOpenAd_Disable](app_open#admob_appopenad_disable)
+* [AdMob_AppOpenAd_Load](app_open#admob_appopenad_load)
+* [AdMob_AppOpenAd_Show](app_open#admob_appopenad_show)
 
 <br>
 
@@ -48,11 +53,12 @@ These constants are referenced by the following functions:
 |----|----|
 |`ADMOB_OK`|There were no errors.|
 |`ADMOB_ERROR_NOT_INITIALIZED`|The AdMob extension needs to be initialized prior to this call|
-|`ADMOB_ERROR_INVALID_AD_ID`|The provided ad unit id is not valid.|
+|`ADMOB_ERROR_INVALID_AD_ID`|The provided ad unit ID is not valid.|
 |`ADMOB_ERROR_AD_LIMIT_REACHED`|The limit of loaded ads for this specific type was reached.|
 |`ADMOB_ERROR_NO_ADS_LOADED`|There are no loaded ads to be shown for this specific type.|
 |`ADMOB_ERROR_NO_ACTIVE_BANNER_AD`|There is no active banner ad.|
 |`ADMOB_ERROR_ILLEGAL_CALL`|The call you are trying to execute is illegal (used for functions that need to be called prior to initialization).|
+|`ADMOB_ERROR_NULL_VIEW_HANDLER`|The view handler responsible for rendering the ads is not available (only available on Android).|
 
 <br>
 
@@ -62,7 +68,7 @@ These constants are referenced by the following functions:
 
 # AdMobAdValuePrecision
 
-These set of constants represent precision type of the reported ad value.
+This set of constants represents the precision type of the reported ad value.
 
 These constants are referenced by the following functions:
 
@@ -85,7 +91,7 @@ These constants are referenced by the following functions:
 
 # AdMobBanner
 
-These set of constants represent the various types of available banners.
+This set of constants represents the various types of available banner.
 
 <br>
 
@@ -105,9 +111,31 @@ These set of constants represent the various types of available banners.
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# AdMobBannerAlignment
+
+This set of constants represents the banner alignment style.
+
+These constants are referenced by the following functions:
+
+* [AdMob_Banner_Create_Ext](banner#admob_banner_create_ext)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`ADMOB_BANNER_ALIGNMENT_LEFT`|Left aligns the banner being created.|
+|`ADMOB_BANNER_ALIGNMENT_CENTER`|Center aligns the banner being created|
+|`ADMOB_BANNER_ALIGNMENT_RIGHT`|Right aligns the banner being created|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # AdMobContentRating
 
-These set of constants represent the various types of possible content ratings for ads.
+This set of constants represents the various types of possible content ratings for ads.
 
 These constants are referenced by the following functions:
 
@@ -130,7 +158,7 @@ These constants are referenced by the following functions:
 
 # AdMobConsentStatus
 
-These set of constants represent the various consent status.
+This set of constants represents the various consent status.
 
 These constants are referenced by the following functions:
 
@@ -153,7 +181,7 @@ These constants are referenced by the following functions:
 
 # AdMobConsentType
 
-These set of constants represent the given consent type.
+This set of constants represents the given consent type.
 
 These constants are referenced by the following functions:
 
@@ -176,7 +204,7 @@ These constants are referenced by the following functions:
 
 # AdMobConsentMode
 
-These set of constants represent the consent mode (these are used for testing porpuses).
+This set of constants represents the consent mode (these are used for testing porpuses).
 
 These constants are referenced by the following functions:
 

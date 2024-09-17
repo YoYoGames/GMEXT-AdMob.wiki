@@ -2,6 +2,8 @@
 
 # **Targeting**
 
+This module contains functions for targeting ads to specific audiences.
+
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
@@ -18,10 +20,11 @@ This module offers a collection of functions designed to address specific tasks 
 
 # AdMob_Targeting_COPPA
 
-Toggles on/off ads for children. This function should be called BEFORE calling AdMob_Initialize.
+This function toggles on/off ads for children.
 
 > [!WARNING]
-> Should be called before [AdMob_Initialize](general#admob_initialize).
+>
+>  This function should be called before [AdMob_Initialize](general#admob_initialize).
 
 <br>
 
@@ -33,7 +36,11 @@ Toggles on/off ads for children. This function should be called BEFORE calling A
 
 |Argument|Type|Description|
 |----|----|----|
-|COPPA|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|COPPA|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether COPPA targeted advertising should be enabled|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -51,10 +58,11 @@ Toggles on/off ads for children. This function should be called BEFORE calling A
 
 # AdMob_Targeting_UnderAge
 
-Toggles on/off ads for under aged users. This function should be called BEFORE calling AdMob_Initialize.
+This function toggles on/off ads for under aged users.
 
 > [!WARNING]
-> Should be called before [AdMob_Initialize](general#admob_initialize).
+>
+>  This function should be called before [AdMob_Initialize](general#admob_initialize).
 
 <br>
 
@@ -66,7 +74,11 @@ Toggles on/off ads for under aged users. This function should be called BEFORE c
 
 |Argument|Type|Description|
 |----|----|----|
-|underAge|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)||
+|underAge|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether under-age ads should be enabled|
+
+<br>
+
+ <br>
 
 <br>
 
@@ -84,10 +96,11 @@ Toggles on/off ads for under aged users. This function should be called BEFORE c
 
 # AdMob_Targeting_MaxAdContentRating
 
-Allows for setting the maximum content rating of the ads to be displayed. This function should be called BEFORE calling AdMob_Initialize.
+This function allows setting the maximum content rating of the ads to be displayed.
 
 > [!WARNING]
-> Should be called before [AdMob_Initialize](general#admob_initialize).
+>
+>  This function should be called before [AdMob_Initialize](general#admob_initialize).
 
 <br>
 
@@ -99,7 +112,11 @@ Allows for setting the maximum content rating of the ads to be displayed. This f
 
 |Argument|Type|Description|
 |----|----|----|
-|contentRating|[AdMobContentRating](constants#admobcontentrating)||
+|contentRating|[AdMobContentRating](constants#admobcontentrating)|The maximum content rating|
+
+<br>
+
+ <br>
 
 <br>
 

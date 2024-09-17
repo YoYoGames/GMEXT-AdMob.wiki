@@ -15,7 +15,7 @@
  * [Interstitial](interstitial)
  * [Rewarded Video](reward_video)
  * [Rewarded Interstitial](reward_interstitial)
- * [App Open](app_open)
+ * [App Open Ads](app_open)
  * [Settings](settings)
 
 ### Extras
