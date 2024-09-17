@@ -115,7 +115,9 @@ This function sets the target identifier for app open ads functions. App open ad
 
 This function enables show App Open Ads when the game resumes from background.
 
-[[Note: This is part of the automatic management of the App Open Ad lifecycle, if you with to manually handle it you can turn it of and use the functions [AdMob_AppOpenAd_Load](app_open#admob_appopenad_load) and [AdMob_AppOpenAd_Show](app_open#admob_appopenad_show).
+> [!NOTE]
+>
+>  This is part of the automatic management of the App Open Ad lifecycle, if you with to manually handle it you can turn it of and use the functions [AdMob_AppOpenAd_Load](app_open#admob_appopenad_load) and [AdMob_AppOpenAd_Show](app_open#admob_appopenad_show).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
@@ -192,7 +194,9 @@ This event is triggered if the awaited task succeeds.
 
 This function disables showing of App Open Ads when the game resumes.
 
-[[Note: This is part of the automatic management of the App Open Ad lifecycle, if you with to manually handle it you can turn it of and use the functions [AdMob_AppOpenAd_Load](app_open#admob_appopenad_load) and [AdMob_AppOpenAd_Show](app_open#admob_appopenad_show).
+> [!NOTE]
+>
+>  This is part of the automatic management of the App Open Ad lifecycle, if you with to manually handle it you can turn it of and use the functions [AdMob_AppOpenAd_Load](app_open#admob_appopenad_load) and [AdMob_AppOpenAd_Show](app_open#admob_appopenad_show).
 
 <br>
 

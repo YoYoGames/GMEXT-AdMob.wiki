@@ -339,4 +339,10 @@ Enables or disables Restricted Data Processing (RDP) to comply with privacy regu
 
 <br>
 
+**Versioning:**
+
+* `1.4.0` - This function was **introduced**.
+
+<br>
+
 <br>
