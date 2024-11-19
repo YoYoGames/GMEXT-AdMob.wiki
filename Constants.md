@@ -16,6 +16,7 @@ This module includes a set of predefined constants that can be utilized for vari
 * [AdMobConsentType](constants#admobconsenttype)
 * [AdMobConsentMode](constants#admobconsentmode)
 * [AdMobAdValuePrecision](constants#admobadvalueprecision)
+* [AdMobEvent](constants#admobevent)
 
 <br>
 
@@ -218,5 +219,71 @@ These constants are referenced by the following functions:
 |`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_EEA`|Geography appears as in EEA for debug devices.|
 |`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_NOT_EEA`|Geography appears as not in EEA for debug devices.|
 |`AdMob_Consent_Mode_PRODUCTION`|Same as `AdMob_Consent_Mode_DEBUG_GEOGRAPHY_DISABLED`, used for production.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMobEvent
+
+This set of constants represents all the available event types that can be created by the AdMob extension.
+They are the value assigned to the `type` member of the [async_load](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Builtin_Global_Variables/async_load.htm) when an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) is triggered.
+
+These constants are referenced by the following functions:
+
+* [AdMob_Banner_Create](banner#admob_banner_create)
+* [AdMob_Banner_Create_Ext](banner#admob_banner_create_ext)
+* [AdMob_Interstitial_Load](interstitial#admob_interstitial_load)
+* [AdMob_Interstitial_Show](interstitial#admob_interstitial_show)
+* [AdMob_RewardedVideo_Load](reward_video#admob_rewardedvideo_load)
+* [AdMob_RewardedVideo_Show](reward_video#admob_rewardedvideo_show)
+* [AdMob_RewardedInterstitial_Load](reward_interstitial#admob_rewardedinterstitial_load)
+* [AdMob_RewardedInterstitial_Show](reward_interstitial#admob_rewardedinterstitial_show)
+* [AdMob_AppOpenAd_Enable](app_open#admob_appopenad_enable)
+* [AdMob_AppOpenAd_Load](app_open#admob_appopenad_load)
+* [AdMob_AppOpenAd_Show](app_open#admob_appopenad_show)
+* [AdMob_Consent_RequestInfoUpdate](consent#admob_consent_requestinfoupdate)
+* [AdMob_Consent_Load](consent#admob_consent_load)
+* [AdMob_Consent_Show](consent#admob_consent_show)
+* [AdMob_Events_OnPaidEvent](general#admob_events_onpaidevent)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`ADMOB_EV_INITIALIZED`|The extension was successfuly initialized.|
+|`ADMOB_EV_CONSENT_INFO_UPDATED`|The consent information was updated.|
+|`ADMOB_EV_CONSENT_INFO_UPDATE_FAILED`|The consent information failed to update.|
+|`ADMOB_EV_CONSENT_LOADED`|The consent form loaded successfuly.|
+|`ADMOB_EV_CONSENT_LOAD_FAILED`|The consent form failed to load.|
+|`ADMOB_EV_CONSENT_SHOWED`|The consent form was properly showed.|
+|`ADMOB_EV_CONSENT_SHOW_FAILED`|The consent form failed to show.|
+|`ADMOB_EV_BANNER_LOADED`|The banner ad loaded successfuly.|
+|`ADMOB_EV_BANNER_LOAD_FAILED`|The banner ad failed to load.|
+|`ADMOB_EV_INTERSTITIAL_LOADED`|The insterstitial ad loaded successfuly.|
+|`ADMOB_EV_INTERSTITIAL_LOAD_FAILED`|The insterstitial ad failed to load.|
+|`ADMOB_EV_INTERSTITIAL_SHOWED`|The insterstitial ad was properly showed.|
+|`ADMOB_EV_INTERSTITIAL_SHOW_FAILED`|The insterstitial ad failed to show.|
+|`ADMOB_EV_INTERSTITIAL_DISMISSED`|The insterstitial ad was dismissed.|
+|`ADMOB_EV_REWARDED_LOADED`|The rewarded ad loaded successfuly.|
+|`ADMOB_EV_REWARDED_LOAD_FAILED`|The rewarded ad failed to load.|
+|`ADMOB_EV_REWARDED_SHOWED`|The rewarded ad was properly showed.|
+|`ADMOB_EV_REWARDED_SHOW_FAILED`|The rewarded ad failed to show.|
+|`ADMOB_EV_REWARDED_DISMISSED`|The rewarded ad was dismissed.|
+|`ADMOB_EV_REWARDED_REWARD`|The rewarded ad was fully watched and the user should be rewarded.|
+|`ADMOB_EV_REWARDED_INTERSTITIAL_LOADED`|The rewarded interstitial ad loaded successfuly.|
+|`ADMOB_EV_REWARDED_INTERSTITIAL_LOAD_FAILED`|The rewarded interstitial ad failed to load.|
+|`ADMOB_EV_REWARDED_INTERSTITIAL_SHOWED`|The rewarded interstitial ad was properly showed.|
+|`ADMOB_EV_REWARDED_INTERSTITIAL_SHOW_FAILED`|The rewarded interstitial ad failed to show.|
+|`ADMOB_EV_REWARDED_INTERSTITIAL_DISMISSED`|The rewarded interstitial ad was dismissed.|
+|`ADMOB_EV_REWARDED_INTERSTITIAL_REWARD`|The rewarded interstitial ad was fully watched and the user should be rewarded.|
+|`ADMOB_EV_APP_OPEN_LOADED`|The app open ad ad failed to load.|
+|`ADMOB_EV_APP_OPEN_LOAD_FAILED`|The app open ad ad failed to load.|
+|`ADMOB_EV_APP_OPEN_SHOWED`|The app open ad was properly showed.|
+|`ADMOB_EV_APP_OPEN_SHOW_FAILED`|The app open ad was dismissed.|
+|`ADMOB_EV_APP_OPEN_DISMISSED`|The app open ad was dismissed.|
+|`ADMOB_EV_PAID`|The displayed ad was estimated to have earned money.|
 
 <br>

@@ -153,7 +153,7 @@ This event is triggered when the ad view is closed by the user.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnDismissed"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_DISMISSED`|
 |unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
 
 <br>
@@ -162,7 +162,7 @@ This event is triggered if the awaited task fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnShowFailed"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_SHOW_FAILED`|
 |unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
 |errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
 |errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
@@ -173,7 +173,7 @@ This event is triggered if the awaited task succeeds.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnFullyShown"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_SHOWED`|
 |unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
 
 <br>
@@ -306,7 +306,7 @@ This event is triggered if the awaited task succeeds.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnLoaded"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_LOADED`|
 |unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
 
 <br>
@@ -315,7 +315,7 @@ This event is triggered if the awaited task fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnLoadFailed"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_LOAD_FAILED`|
 |unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
 |errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
 |errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
@@ -372,7 +372,7 @@ This event is triggered is the ad view is closed by the user.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnDismissed"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_DISMISSED`|
 
 <br>
 
@@ -380,7 +380,7 @@ This event is triggered if the awaited task fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnShowFailed"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_SHOW_FAILED`|
 |errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
 |errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
 
@@ -390,7 +390,7 @@ This event is triggered if the awaited task succeeds.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_AppOpenAd_OnFullyShown"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_SHOWED`|
 
 <br>
 

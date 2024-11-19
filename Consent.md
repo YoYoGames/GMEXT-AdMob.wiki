@@ -59,13 +59,13 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"AdMob_Consent_OnRequestInfoUpdated"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_CONSENT_INFO_UPDATED`|
 
 <br>
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"AdMob_Consent_OnRequestInfoUpdateFailed"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_CONSENT_INFO_UPDATE_FAILED`|
 |errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
 |errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
 
@@ -209,13 +209,13 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"AdMob_Consent_OnLoaded"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_CONSENT_LOADED`|
 
 <br>
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"AdMob_Consent_OnLoadFailed"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_CONSENT_LOAD_FAILED`|
 |errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
 |errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
 
@@ -263,13 +263,13 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"AdMob_Consent_OnShown"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_CONSENT_SHOWED`|
 
 <br>
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"AdMob_Consent_OnShowFailed"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_CONSENT_SHOW_FAILED`|
 |errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
 |errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
 

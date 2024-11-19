@@ -11,6 +11,8 @@ This module offers a collection of functions designed to address specific tasks 
 * [AdMob_Initialize](general#admob_initialize)
 * [AdMob_SetTestDeviceId](general#admob_settestdeviceid)
 * [AdMob_Events_OnPaidEvent](general#admob_events_onpaidevent)
+* [AdMob_ServerSideVerification_Set](general#admob_serversideverification_set)
+* [AdMob_ServerSideVerification_Clear](general#admob_serversideverification_clear)
 
 <br>
 
@@ -82,6 +84,95 @@ This function tells the app to use test ads instead of "live" ads, essential for
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# AdMob_ServerSideVerification_Set
+
+This function sets the values to be used for server side verification of rewarded ads.
+
+> [!TIP]
+>
+>  Please refer to [Server-Side Verification](https://support.google.com/admob/answer/9603226) for more information.
+
+> [!NOTE]
+>
+>  Once set the values are used for future loaded reward video and reward interstitial ads, to clear the data use [AdMob_ServerSideVerification_Clear](general#admob_serversideverification_clear)
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> AdMob_ServerSideVerification_Set(userId, customData)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|userId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The user ID is a unique identifier given to each user, which lets you know who to reward upon successful ad completion.|
+|customData|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Custom data is received in the callback after a user’s successful ad completion. For example, you can include a parameter to know which level the user is on.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Versioning:**
+
+* `1.4.0` - This function was **introduced**.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMob_ServerSideVerification_Clear
+
+This function clears the previously set values to be used for server side verification of rewarded ads.
+
+> [!NOTE]
+>
+>  Please refer to [AdMob_RewardedVideo_Set_AdUnit](reward_video#admob_rewardedvideo_set_adunit) for more information.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> AdMob_ServerSideVerification_Clear()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Versioning:**
+
+* `1.4.0` - This function was **introduced**.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # AdMob_Events_OnPaidEvent
 
 This function enables the paid load callbacks.
@@ -122,7 +213,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 |Key|Type|Description|
 |----|----|----|
-|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string `"AdMob_OnPaidEvent"`|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_PAID`|
 |mediation_adapter_class_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The mediation adapter class name of the ad network that loaded the ad.|
 |unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|identifier of the ad|
 |ad_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`'Banner"`, `"Interstitial"`, `"Rewarded"`, `"RewardedInterstitial"` or `"AppOpen"`|
