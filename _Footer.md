@@ -1,1 +1,1 @@
-<p align="center">YoYoGames 2024</p>
+<p align="center">YoYoGames 2025</p>
