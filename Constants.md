@@ -262,6 +262,9 @@ These constants are referenced by the following functions:
 |`ADMOB_EV_CONSENT_SHOW_FAILED`|The consent form failed to show.|
 |`ADMOB_EV_BANNER_LOADED`|The banner ad loaded successfuly.|
 |`ADMOB_EV_BANNER_LOAD_FAILED`|The banner ad failed to load.|
+|`ADMOB_EV_BANNER_AD_CLICKED`|The banner ad was clicked.|
+|`ADMOB_EV_BANNER_AD_CLOSED`|The banner add was closed.|
+|`ADMOB_EV_BANNER_AD_OPENED`|The banner add was opened.|
 |`ADMOB_EV_INTERSTITIAL_LOADED`|The insterstitial ad loaded successfuly.|
 |`ADMOB_EV_INTERSTITIAL_LOAD_FAILED`|The insterstitial ad failed to load.|
 |`ADMOB_EV_INTERSTITIAL_SHOWED`|The insterstitial ad was properly showed.|
