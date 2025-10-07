@@ -53,7 +53,7 @@ These constants are referenced by the following functions:
 |Member|Description|
 |----|----|
 |`ADMOB_OK`|There were no errors.|
-|`ADMOB_ERROR_NOT_INITIALIZED`|The AdMob extension needs to be initialized prior to this call|
+|`ADMOB_ERROR_NOT_INITIALIZED`|The AdMob extension needs to be initialized prior to this call.|
 |`ADMOB_ERROR_INVALID_AD_ID`|The provided ad unit ID is not valid.|
 |`ADMOB_ERROR_AD_LIMIT_REACHED`|The limit of loaded ads for this specific type was reached.|
 |`ADMOB_ERROR_NO_ADS_LOADED`|There are no loaded ads to be shown for this specific type.|
@@ -124,9 +124,9 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`ADMOB_BANNER_ALIGNMENT_LEFT`|Left aligns the banner being created.|
-|`ADMOB_BANNER_ALIGNMENT_CENTER`|Center aligns the banner being created|
-|`ADMOB_BANNER_ALIGNMENT_RIGHT`|Right aligns the banner being created|
+|`ADMOB_BANNER_ALIGNMENT_LEFT`|Left-aligns the banner being created|
+|`ADMOB_BANNER_ALIGNMENT_CENTER`|Center-aligns the banner being created|
+|`ADMOB_BANNER_ALIGNMENT_RIGHT`|Right-aligns the banner being created|
 
 <br>
 
@@ -159,7 +159,7 @@ These constants are referenced by the following functions:
 
 # AdMobConsentStatus
 
-This set of constants represents the various consent status.
+This set of constants represents the various consent statuses.
 
 These constants are referenced by the following functions:
 
@@ -182,7 +182,7 @@ These constants are referenced by the following functions:
 
 # AdMobConsentType
 
-This set of constants represents the given consent type.
+This set of constants represents the given consent types.
 
 These constants are referenced by the following functions:
 
@@ -215,7 +215,7 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_DISABLED`|Debug geography disabled.|
+|`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_DISABLED`|Debug Geography disabled.|
 |`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_EEA`|Geography appears as in EEA for debug devices.|
 |`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_NOT_EEA`|Geography appears as not in EEA for debug devices.|
 |`AdMob_Consent_Mode_PRODUCTION`|Same as `AdMob_Consent_Mode_DEBUG_GEOGRAPHY_DISABLED`, used for production.|
@@ -253,39 +253,39 @@ These constants are referenced by the following functions:
 
 |Member|Description|
 |----|----|
-|`ADMOB_EV_INITIALIZED`|The extension was successfuly initialized.|
+|`ADMOB_EV_INITIALIZED`|The extension was successfully initialised.|
 |`ADMOB_EV_CONSENT_INFO_UPDATED`|The consent information was updated.|
 |`ADMOB_EV_CONSENT_INFO_UPDATE_FAILED`|The consent information failed to update.|
-|`ADMOB_EV_CONSENT_LOADED`|The consent form loaded successfuly.|
+|`ADMOB_EV_CONSENT_LOADED`|The consent form loaded successfully.|
 |`ADMOB_EV_CONSENT_LOAD_FAILED`|The consent form failed to load.|
-|`ADMOB_EV_CONSENT_SHOWED`|The consent form was properly showed.|
+|`ADMOB_EV_CONSENT_SHOWED`|The consent form was properly shown.|
 |`ADMOB_EV_CONSENT_SHOW_FAILED`|The consent form failed to show.|
-|`ADMOB_EV_BANNER_LOADED`|The banner ad loaded successfuly.|
+|`ADMOB_EV_BANNER_LOADED`|The banner ad loaded successfully.|
 |`ADMOB_EV_BANNER_LOAD_FAILED`|The banner ad failed to load.|
 |`ADMOB_EV_BANNER_AD_CLICKED`|The banner ad was clicked.|
-|`ADMOB_EV_BANNER_AD_CLOSED`|The banner add was closed.|
-|`ADMOB_EV_BANNER_AD_OPENED`|The banner add was opened.|
-|`ADMOB_EV_INTERSTITIAL_LOADED`|The insterstitial ad loaded successfuly.|
+|`ADMOB_EV_BANNER_AD_CLOSED`|The banner ad was closed.|
+|`ADMOB_EV_BANNER_AD_OPENED`|The banner ad was opened.|
+|`ADMOB_EV_INTERSTITIAL_LOADED`|The insterstitial ad loaded successfully.|
 |`ADMOB_EV_INTERSTITIAL_LOAD_FAILED`|The insterstitial ad failed to load.|
-|`ADMOB_EV_INTERSTITIAL_SHOWED`|The insterstitial ad was properly showed.|
+|`ADMOB_EV_INTERSTITIAL_SHOWED`|The insterstitial ad was properly shown.|
 |`ADMOB_EV_INTERSTITIAL_SHOW_FAILED`|The insterstitial ad failed to show.|
 |`ADMOB_EV_INTERSTITIAL_DISMISSED`|The insterstitial ad was dismissed.|
-|`ADMOB_EV_REWARDED_LOADED`|The rewarded ad loaded successfuly.|
+|`ADMOB_EV_REWARDED_LOADED`|The rewarded ad loaded successfully.|
 |`ADMOB_EV_REWARDED_LOAD_FAILED`|The rewarded ad failed to load.|
-|`ADMOB_EV_REWARDED_SHOWED`|The rewarded ad was properly showed.|
+|`ADMOB_EV_REWARDED_SHOWED`|The rewarded ad was properly shown.|
 |`ADMOB_EV_REWARDED_SHOW_FAILED`|The rewarded ad failed to show.|
 |`ADMOB_EV_REWARDED_DISMISSED`|The rewarded ad was dismissed.|
 |`ADMOB_EV_REWARDED_REWARD`|The rewarded ad was fully watched and the user should be rewarded.|
-|`ADMOB_EV_REWARDED_INTERSTITIAL_LOADED`|The rewarded interstitial ad loaded successfuly.|
+|`ADMOB_EV_REWARDED_INTERSTITIAL_LOADED`|The rewarded interstitial ad loaded successfully.|
 |`ADMOB_EV_REWARDED_INTERSTITIAL_LOAD_FAILED`|The rewarded interstitial ad failed to load.|
-|`ADMOB_EV_REWARDED_INTERSTITIAL_SHOWED`|The rewarded interstitial ad was properly showed.|
+|`ADMOB_EV_REWARDED_INTERSTITIAL_SHOWED`|The rewarded interstitial ad was properly shown.|
 |`ADMOB_EV_REWARDED_INTERSTITIAL_SHOW_FAILED`|The rewarded interstitial ad failed to show.|
 |`ADMOB_EV_REWARDED_INTERSTITIAL_DISMISSED`|The rewarded interstitial ad was dismissed.|
 |`ADMOB_EV_REWARDED_INTERSTITIAL_REWARD`|The rewarded interstitial ad was fully watched and the user should be rewarded.|
-|`ADMOB_EV_APP_OPEN_LOADED`|The app open ad ad failed to load.|
-|`ADMOB_EV_APP_OPEN_LOAD_FAILED`|The app open ad ad failed to load.|
-|`ADMOB_EV_APP_OPEN_SHOWED`|The app open ad was properly showed.|
-|`ADMOB_EV_APP_OPEN_SHOW_FAILED`|The app open ad was dismissed.|
+|`ADMOB_EV_APP_OPEN_LOADED`|The app open ad loaded successfully.|
+|`ADMOB_EV_APP_OPEN_LOAD_FAILED`|The app open ad failed to load.|
+|`ADMOB_EV_APP_OPEN_SHOWED`|The app open ad was properly shown.|
+|`ADMOB_EV_APP_OPEN_SHOW_FAILED`|The app open ad failed to show.|
 |`ADMOB_EV_APP_OPEN_DISMISSED`|The app open ad was dismissed.|
 |`ADMOB_EV_PAID`|The displayed ad was estimated to have earned money.|
 

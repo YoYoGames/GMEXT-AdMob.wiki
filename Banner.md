@@ -164,6 +164,30 @@ This event is triggered if the awaited task fails.
 
 <br>
 
+This event is triggered if a banner ad was opened.
+
+|Key|Type|Description|
+|----|----|----|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_AD_OPENED`|
+
+<br>
+
+This event is triggered if a banner ad was closed.
+
+|Key|Type|Description|
+|----|----|----|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_AD_CLOSED`|
+
+<br>
+
+This event is triggered if a banner ad was clicked.
+
+|Key|Type|Description|
+|----|----|----|
+|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_AD_CLICKED`|
+
+<br>
+
 <br>
 
 ---
