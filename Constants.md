@@ -218,6 +218,7 @@ These constants are referenced by the following functions:
 |`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_DISABLED`|Debug Geography disabled.|
 |`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_EEA`|Geography appears as in EEA for debug devices.|
 |`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_NOT_EEA`|Geography appears as not in EEA for debug devices.|
+|`AdMob_Consent_Mode_DEBUG_GEOGRAPHY_REGULATED_US_STATE`|Geography appears as in a regulated US State for debug devices.|
 |`AdMob_Consent_Mode_PRODUCTION`|Same as `AdMob_Consent_Mode_DEBUG_GEOGRAPHY_DISABLED`, used for production.|
 
 <br>
