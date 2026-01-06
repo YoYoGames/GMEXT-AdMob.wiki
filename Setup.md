@@ -76,6 +76,10 @@ Once that's done you will also need to ensure that the **Minimum SDK API Level**
 
 ![](assets/AdMob_MinSDK.png)
 
+For iOS, the 'Min Version' setting must be set to at least 15.0.
+
+<img width="506" height="66" alt="image" src="https://github.com/user-attachments/assets/52cea87f-17c3-487d-8e92-6a0f3c37c0f7" />
+
 ### Initialising AdMob
 
 Once you have installed the extension, you are almost ready to start coding the ads into your project. However, before you start, make sure that you have the **App ID** and the various **Ad Unit ID**s as we'll need them for the code. If you didn't copy this when you created the app listing, you can easily find it by going to the AdMob dashboard and selecting the **Apps** menu option then **View All Apps**:
