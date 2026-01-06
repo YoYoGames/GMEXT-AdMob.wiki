@@ -1,5 +1,3 @@
-# Setup
-
 While Google is primarily directed towards supporting their Android platform, they do provide the [AdMob](https://www.google.com/admob/) platform to deliver advertising to both Android *and* iOS. This article provides information on how to set up your game on the AdMob dashboard, as well as steps on how prepare it in GameMaker so that ads will be shown when the final game is played by users. This is achieved using the AdMob extension, which is to be used alongside your Google AdMob account ([web page](https://admob.google.com/home/)). All the required personal ad IDs and consent messages should be handled through there.
 
 > [!NOTE]
