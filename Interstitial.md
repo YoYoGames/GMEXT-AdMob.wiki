@@ -2,20 +2,24 @@
 
 # **Interstitial**
 
-This module contains functions for interstitial ads.
+Functions for loading and showing interstitial ads - full-screen ads shown at natural
+transition points in your game.
 
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [~~AdMob_Interstitial_Init~~ :no_entry:](interstitial#admob_interstitial_init)
-* [AdMob_Interstitial_Set_AdUnit](interstitial#admob_interstitial_set_adunit)
-* [Admob_Interstitial_Free_Load_Instances](interstitial#admob_interstitial_free_load_instances)
-* [Admob_Interstitial_Max_Instances](interstitial#admob_interstitial_max_instances)
-* [AdMob_Interstitial_Load](interstitial#admob_interstitial_load)
-* [AdMob_Interstitial_Show](interstitial#admob_interstitial_show)
-* [AdMob_Interstitial_IsLoaded](interstitial#admob_interstitial_isloaded)
-* [AdMob_Interstitial_Instances_Count](interstitial#admob_interstitial_instances_count)
+* [admob_interstitial_set_ad_unit](interstitial#admob_interstitial_set_ad_unit)
+* [admob_interstitial_load](interstitial#admob_interstitial_load)
+* [admob_interstitial_is_valid](interstitial#admob_interstitial_is_valid)
+* [admob_interstitial_dispose](interstitial#admob_interstitial_dispose)
+* [admob_interstitial_show](interstitial#admob_interstitial_show)
+
+## Constants
+
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
+
+* [AdMobInterstitialShowEvent](interstitial#admobinterstitialshowevent)
 
 <br>
 
@@ -23,31 +27,22 @@ This module offers a collection of functions designed to address specific tasks 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Interstitial_Init
+# admob_interstitial_set_ad_unit
 
-> :no_entry: This function was **deprecated** with version 1.3.0.
-
-This function initialises the target identifier for interstitial ad functions.
-
-> [!NOTE]
->
->  Please refer to [AdMob_Interstitial_Set_AdUnit](interstitial#admob_interstitial_set_adunit) for more information.
+Sets the default ad unit ID used by [admob_interstitial_load](interstitial#admob_interstitial_load) when its own
+`ad_unit_id` argument is omitted.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Interstitial_Init(adUnitId)
+> admob_interstitial_set_ad_unit(ad_unit_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ad unit ID|
-
-<br>
-
- <br>
+|ad_unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The interstitial ad unit ID, from the AdMob dashboard.|
 
 <br>
 
@@ -57,284 +52,88 @@ This function initialises the target identifier for interstitial ad functions.
 
 <br>
 
-**Versioning:**
-
-* `1.3.0` - :no_entry: This function was **deprecated**.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Interstitial_Set_AdUnit
+# admob_interstitial_load
 
-This function sets the target identifier for interstitial functions, interstitials allow multiple identifiers.
+Loads an interstitial ad. Multiple interstitials can be in flight at once - each successful
+load produces its own independent `handle`, so you can pre-load several and show them later in any
+order.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Interstitial_Set_AdUnit(adUnitId)
+> admob_interstitial_load(callback, ad_unit_id=undefined)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ad unit ID|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Versioning:**
-
-* `1.3.0` - This function was **introduced**.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# Admob_Interstitial_Free_Load_Instances
-
-This function releases interstitial load instances (passing -1 will free all the loaded instances).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> Admob_Interstitial_Free_Load_Instances(count)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of interstitial ad instances to free|
-
-<br>
-
- <br>
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the load completes or fails.|
+|ad_unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ad unit ID to load. If omitted, uses the unit set by<br>[admob_interstitial_set_ad_unit](interstitial#admob_interstitial_set_ad_unit).|
 
 <br>
 
 **Returns:**
 
-> N/A
+> [AdMobError](general#admoberror)
 
-<br>
-
-**Versioning:**
-
-* `1.3.0` - This function was **introduced**.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# Admob_Interstitial_Max_Instances
-
-This function sets the maximum number of Interstitial load instances, this allows you to present consecutive ads. Default value is 1.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> Admob_Interstitial_Max_Instances(count)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|count|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The maximum number of interstitial ads that can be loaded at the same time|
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> N/A
-
-<br>
-
-**Versioning:**
-
-* `1.3.0` - This function was **introduced**.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# AdMob_Interstitial_Load
-
-This function should be called when you want to load an interstitial ad. Calling it will send a request to the ad server to provide an interstitial ad, which will then be loaded into the app for display.
-
-This function does not show the ad, just stores it in memory ready to be shown. If you do not call this function before trying to show an ad, nothing will be shown.
-
-> [!NOTE]
->
->  You can check whether an interstitial is loaded or not using the function [AdMob_Interstitial_IsLoaded](interstitial#admob_interstitial_isloaded).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_Interstitial_Load()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [AdMobErrors](constants#admoberrors)
+[AdMobError](general#admoberror).Ok if the load request was accepted, an error
+code otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-This event is triggered if the awaited task succeeds.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_INTERSTITIAL_LOADED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-
-<br>
-
-This event is triggered if the awaited task fails.
+Fires once, when the load completes or fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_INTERSTITIAL_LOAD_FAILED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-|errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
-|errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
+|result|[AdMobResult](general#admobresult)|The load outcome.|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle identifying this loaded ad instance, for use with<br>[admob_interstitial_show](interstitial#admob_interstitial_show)/[admob_interstitial_is_valid](interstitial#admob_interstitial_is_valid)/<br>[admob_interstitial_dispose](interstitial#admob_interstitial_dispose). Only present on success.|
 
 <br>
 
+**Example:**
+
+```gml
+admob_interstitial_load(function(_result, _handle)
+{
+    if (_result.success)
+        global.interstitial_handle = _handle;
+});
+```
+
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Interstitial_Show
+# admob_interstitial_is_valid
 
-This function will show the next interstitial ad, if one is available and loaded. You can check whether an ad is available using the function [AdMob_Interstitial_IsLoaded](interstitial#admob_interstitial_isloaded).
-
-> [!NOTE]
->
->  While an interstitial is being shown, your app will be put into the background and will effectively be "paused".
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Checks whether a handle still refers to a loaded, unshown interstitial ad instance.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Interstitial_Show()
+> admob_interstitial_is_valid(handle)
 > ```
 
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [AdMobErrors](constants#admoberrors)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-This event is triggered is the ad view is closed by the user.
-
-|Key|Type|Description|
+|Argument|Type|Description|
 |----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_INTERSTITIAL_DISMISSED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-
-<br>
-
-This event is triggered if the awaited task fails.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_INTERSTITIAL_SHOW_FAILED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-|errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
-|errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
-
-<br>
-
-This event is triggered if the awaited task succeeds.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_INTERSTITIAL_SHOWED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# AdMob_Interstitial_IsLoaded
-
-This function returns whether an interstitial ad is loaded.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_Interstitial_IsLoaded()
-> ```
-
-<br>
-
- <br>
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle returned by [admob_interstitial_load](interstitial#admob_interstitial_load).|
 
 <br>
 
@@ -342,42 +141,129 @@ This function returns whether an interstitial ad is loaded.
 
 > [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
-<br>
+`true` if the handle is still valid (loaded, not yet shown or disposed).
 
 <br>
+
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Interstitial_Instances_Count
+# admob_interstitial_dispose
 
-This function returns the number of Interstitial load instances that are ready.
+Releases a loaded interstitial ad instance without showing it. Does nothing if the handle is
+already invalid.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Interstitial_Instances_Count()
+> admob_interstitial_dispose(handle)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle returned by [admob_interstitial_load](interstitial#admob_interstitial_load).|
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
-**Versioning:**
 
-* `1.3.0` - This function was **introduced**.
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# admob_interstitial_show
+
+Shows a loaded interstitial ad full-screen. `handle` is consumed by this call (whether it
+succeeds or fails) - it cannot be shown again, even if `admob_interstitial_show` itself fails.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
+**Syntax:**
+
+> ```gml
+> admob_interstitial_show(handle, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|handle|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A handle returned by [admob_interstitial_load](interstitial#admob_interstitial_load).|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call for the ad's show-lifecycle events.|
+
 <br>
+
+**Returns:**
+
+> [AdMobError](general#admoberror)
+
+[AdMobError](general#admoberror).Ok if the show request was accepted,
+[AdMobError](general#admoberror).InvalidHandle if `handle` is invalid, already shown, or already disposed, an
+error code otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once per show-lifecycle event on success; fires once with `success = false` and no
+`type` if the ad fails to show.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[AdMobResult](general#admobresult)|The event's result.|
+|type|[AdMobInterstitialShowEvent](interstitial#admobinterstitialshowevent)|Which show-lifecycle event this is. Absent when<br>`result.success` is `false`.|
+
+<br>
+
+**Example:**
+
+```gml
+admob_interstitial_show(global.interstitial_handle, function(_result, _type = undefined)
+{
+    if (!_result.success)
+        show_debug_message($"Interstitial failed to show: {_result.error_message}");
+    else if (_type == AdMobInterstitialShowEvent.Dismissed)
+        show_debug_message("Interstitial dismissed");
+});
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMobInterstitialShowEvent
+
+The show-lifecycle events [admob_interstitial_show](interstitial#admob_interstitial_show)'s callback can fire with on
+success. Numeric values are extension-owned.
+
+These constants are referenced by the following functions:
+
+* [admob_interstitial_show](interstitial#admob_interstitial_show)
+
+<br>
+
+|Member|Description|
+|----|----|
+|`Shown`|The interstitial was displayed.|
+|`Dismissed`|The user closed the interstitial.|
+|`Clicked`|The user clicked the interstitial.|
+|`Impression`|The interstitial recorded an impression.|
+
+<br>
+
+
+---

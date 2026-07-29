@@ -2,15 +2,22 @@
 
 # **Targeting**
 
-This module contains functions for targeting ads to specific audiences.
+Functions for targeting ads to the right audience. All of these must be called before
+[admob_initialize](general#admob_initialize).
 
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [AdMob_Targeting_COPPA](targeting#admob_targeting_coppa)
-* [AdMob_Targeting_UnderAge](targeting#admob_targeting_underage)
-* [AdMob_Targeting_MaxAdContentRating](targeting#admob_targeting_maxadcontentrating)
+* [admob_targeting_coppa](targeting#admob_targeting_coppa)
+* [admob_targeting_under_age](targeting#admob_targeting_under_age)
+* [admob_targeting_max_ad_content_rating](targeting#admob_targeting_max_ad_content_rating)
+
+## Constants
+
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
+
+* [AdMobMaxAdContentRating](targeting#admobmaxadcontentrating)
 
 <br>
 
@@ -18,29 +25,22 @@ This module offers a collection of functions designed to address specific tasks 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Targeting_COPPA
+# admob_targeting_coppa
 
-This function toggles on/off ads for children.
-
-> [!WARNING]
->
->  This function should be called before [AdMob_Initialize](general#admob_initialize).
+Marks (or unmarks) ad requests as child-directed, for COPPA compliance. Must be called
+**before** [admob_initialize](general#admob_initialize) - calling it after initialization has no effect.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Targeting_COPPA(COPPA)
+> admob_targeting_coppa(coppa)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|COPPA|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether COPPA targeted advertising should be enabled|
-
-<br>
-
- <br>
+|coppa|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` to tag requests as child-directed.|
 
 <br>
 
@@ -50,35 +50,28 @@ This function toggles on/off ads for children.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Targeting_UnderAge
+# admob_targeting_under_age
 
-This function toggles on/off ads for under aged users.
-
-> [!WARNING]
->
->  This function should be called before [AdMob_Initialize](general#admob_initialize).
+Marks (or unmarks) the user as under the age of consent, for GDPR-related targeting rules.
+Must be called **before** [admob_initialize](general#admob_initialize) - calling it after initialization has no
+effect.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Targeting_UnderAge(underAge)
+> admob_targeting_under_age(under_age)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|underAge|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether under-age ads should be enabled|
-
-<br>
-
- <br>
+|under_age|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` to tag the user as under the age of consent.|
 
 <br>
 
@@ -88,35 +81,27 @@ This function toggles on/off ads for under aged users.
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Targeting_MaxAdContentRating
+# admob_targeting_max_ad_content_rating
 
-This function allows setting the maximum content rating of the ads to be displayed.
-
-> [!WARNING]
->
->  This function should be called before [AdMob_Initialize](general#admob_initialize).
+Sets the maximum content rating for ads returned by future ad requests. Must be called
+**before** [admob_initialize](general#admob_initialize) - calling it after initialization has no effect.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Targeting_MaxAdContentRating(contentRating)
+> admob_targeting_max_ad_content_rating(content_rating)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|contentRating|[AdMobContentRating](constants#admobcontentrating)|The maximum content rating|
-
-<br>
-
- <br>
+|content_rating|[AdMobMaxAdContentRating](targeting#admobmaxadcontentrating)|The maximum content rating to allow.|
 
 <br>
 
@@ -126,4 +111,30 @@ This function allows setting the maximum content rating of the ads to be display
 
 <br>
 
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# AdMobMaxAdContentRating
+
+Extension-defined numeric mapping to Google's `G`/`PG`/`T`/`MA` content-rating constants,
+used by [admob_targeting_max_ad_content_rating](targeting#admob_targeting_max_ad_content_rating).
+
+These constants are referenced by the following functions:
+
+* [admob_targeting_max_ad_content_rating](targeting#admob_targeting_max_ad_content_rating)
+
 <br>
+
+|Member|Description|
+|----|----|
+|`General`|Content suitable for a general audience.|
+|`ParentalGuidance`|Content suitable for most audiences with parental guidance.|
+|`Teen`|Content suitable for teen and older audiences.|
+|`MatureAudience`|Content suitable only for mature audiences.|
+
+<br>
+
+
+---

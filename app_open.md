@@ -2,22 +2,27 @@
 
 # **App Open Ads**
 
-This module contains functions for App Open Ads.
-
-App open ads are a special ad format intended for publishers wishing to monetize their app load screens. App open ads can be closed at any time, and are designed to be shown when your users bring your app to the foreground.
+Functions for app open ads - a special format intended for monetizing your app's loading
+screen. App open ads can be closed at any time and are designed to be shown when your users bring
+your app to the foreground.
 
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [~~AdMob_AppOpenAd_Init~~ :no_entry:](app_open#admob_appopenad_init)
-* [AdMob_AppOpenAd_Set_AdUnit](app_open#admob_appopenad_set_adunit)
-* [AdMob_AppOpenAd_Enable](app_open#admob_appopenad_enable)
-* [AdMob_AppOpenAd_Disable](app_open#admob_appopenad_disable)
-* [AdMob_AppOpenAd_IsEnabled](app_open#admob_appopenad_isenabled)
-* [AdMob_AppOpenAd_Load](app_open#admob_appopenad_load)
-* [AdMob_AppOpenAd_Show](app_open#admob_appopenad_show)
-* [AdMob_AppOpenAd_IsLoaded](app_open#admob_appopenad_isloaded)
+* [admob_app_open_ad_set_ad_unit](app_open#admob_app_open_ad_set_ad_unit)
+* [admob_app_open_ad_enable](app_open#admob_app_open_ad_enable)
+* [admob_app_open_ad_disable](app_open#admob_app_open_ad_disable)
+* [admob_app_open_ad_is_enabled](app_open#admob_app_open_ad_is_enabled)
+* [admob_app_open_ad_is_loaded](app_open#admob_app_open_ad_is_loaded)
+* [admob_app_open_ad_load](app_open#admob_app_open_ad_load)
+* [admob_app_open_ad_show](app_open#admob_app_open_ad_show)
+
+## Constants
+
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
+
+* [AdMobAppOpenAdShowEvent](app_open#admobappopenadshowevent)
 
 <br>
 
@@ -25,31 +30,22 @@ This module offers a collection of functions designed to address specific tasks 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_AppOpenAd_Init
+# admob_app_open_ad_set_ad_unit
 
-> :no_entry: This function was **deprecated** with version 1.3.0.
-
-This function initialises the target identifier for app open ads functions.
-
-> [!NOTE]
->
->  Please refer to [AdMob_AppOpenAd_Set_AdUnit](app_open#admob_appopenad_set_adunit) for more information.
+Sets the ad unit ID used by [admob_app_open_ad_load](app_open#admob_app_open_ad_load)/
+[admob_app_open_ad_enable](app_open#admob_app_open_ad_enable).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_AppOpenAd_Init(adUnitId)
+> admob_app_open_ad_set_ad_unit(ad_unit_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the ad unit|
-
-<br>
-
- <br>
+|ad_unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The app open ad unit ID, from the AdMob dashboard.|
 
 <br>
 
@@ -59,37 +55,78 @@ This function initialises the target identifier for app open ads functions.
 
 <br>
 
-**Versioning:**
-
-* `1.3.0` - :no_entry: This function was **deprecated**.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_AppOpenAd_Set_AdUnit
+# admob_app_open_ad_enable
 
-This function sets the target identifier for app open ads functions. App open ad functions don't allow multiple pre-loaded identifiers.
+Turns on automatic app open ads: every time the app returns to the foreground, this
+automatically loads (if needed) and shows an app open ad, using `callback` for both the load
+outcome and the show-lifecycle events - unless [admob_app_open_ad_load](app_open#admob_app_open_ad_load)/
+[admob_app_open_ad_show](app_open#admob_app_open_ad_show) are called manually with their own callback in the meantime.
+This models Google's own `AppOpenAdManager` sample pattern for a cold-start/splash ad. There is
+only ever one app open ad instance - no handles, unlike the interstitial/rewarded families.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_AppOpenAd_Set_AdUnit(adUnitId)
+> admob_app_open_ad_enable(callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the ad unit|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call for both the automatic load outcome and the<br>automatic show-lifecycle events.|
 
 <br>
 
- <br>
+**Returns:**
+
+> [AdMobError](general#admoberror)
+
+[AdMobError](general#admoberror).Ok if enabling succeeded, an error code
+otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once per automatic load outcome, then once per automatic show-lifecycle event whenever
+the app returns to the foreground. Same argument shape as [admob_app_open_ad_load](app_open#admob_app_open_ad_load)'s and
+[admob_app_open_ad_show](app_open#admob_app_open_ad_show)'s callbacks respectively.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[AdMobResult](general#admobresult)|The event's result.|
+|type|[AdMobAppOpenAdShowEvent](app_open#admobappopenadshowevent)|Present only for a show-lifecycle event (absent for a<br>load outcome, or when `result.success` is `false`).|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# admob_app_open_ad_disable
+
+Turns off automatic app open ads, previously enabled with
+[admob_app_open_ad_enable](app_open#admob_app_open_ad_enable). The app no longer auto-loads or auto-shows an app open ad
+when returning to the foreground.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> admob_app_open_ad_disable()
+> ```
 
 <br>
 
@@ -99,341 +136,182 @@ This function sets the target identifier for app open ads functions. App open ad
 
 <br>
 
-**Versioning:**
-
-* `1.3.0` - This function was **introduced**.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_AppOpenAd_Enable
+# admob_app_open_ad_is_enabled
 
-This function enables show App Open Ads when the game resumes from background.
-
-> [!NOTE]
->
->  This is part of the automatic management of the App Open Ad lifecycle, if you with to manually handle it you can turn it of and use the functions [AdMob_AppOpenAd_Load](app_open#admob_appopenad_load) and [AdMob_AppOpenAd_Show](app_open#admob_appopenad_show).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Checks whether automatic app open ads are currently turned on.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_AppOpenAd_Enable(orientation)
+> admob_app_open_ad_is_enabled()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+`true` if [admob_app_open_ad_enable](app_open#admob_app_open_ad_enable) was called and
+[admob_app_open_ad_disable](app_open#admob_app_open_ad_disable) hasn't been called since.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# admob_app_open_ad_is_loaded
+
+Checks whether an app open ad is currently loaded and ready to show.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> admob_app_open_ad_is_loaded()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+`true` if an app open ad is loaded.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# admob_app_open_ad_load
+
+Manually loads an app open ad. There is only ever one app open ad instance - loading again
+while one is already loaded is a no-op that immediately reports success.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> admob_app_open_ad_load(callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|orientation|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|[DEPRECATED] Required but not used.|
-
-<br>
-
- <br>
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call once the load completes or fails.|
 
 <br>
 
 **Returns:**
 
-> [AdMobErrors](constants#admoberrors)
+> [AdMobError](general#admoberror)
+
+[AdMobError](general#admoberror).Ok if the load request was accepted, an error
+code otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-This event is triggered when the ad view is closed by the user.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_DISMISSED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-
-<br>
-
-This event is triggered if the awaited task fails.
+Fires once, when the load completes or fails.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_SHOW_FAILED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-|errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
-|errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
+|result|[AdMobResult](general#admobresult)|The load outcome.|
 
 <br>
 
-This event is triggered if the awaited task succeeds.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_SHOWED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-
-<br>
-
-**Versioning:**
-
-* `1.3.0` - This function was **introduced**.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_AppOpenAd_Disable
+# admob_app_open_ad_show
 
-This function disables showing of App Open Ads when the game resumes.
+Manually shows the currently-loaded app open ad full-screen.
 
-> [!NOTE]
->
->  This is part of the automatic management of the App Open Ad lifecycle, if you with to manually handle it you can turn it of and use the functions [AdMob_AppOpenAd_Load](app_open#admob_appopenad_load) and [AdMob_AppOpenAd_Show](app_open#admob_appopenad_show).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_AppOpenAd_Disable()
+> admob_app_open_ad_show(callback)
 > ```
 
-<br>
-
- <br>
+|Argument|Type|Description|
+|----|----|----|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call for the ad's show-lifecycle events.|
 
 <br>
 
 **Returns:**
 
-> [AdMobErrors](constants#admoberrors)
+> [AdMobError](general#admoberror)
 
-<br>
-
-**Versioning:**
-
-* `1.3.0` - This function was **introduced**.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# AdMob_AppOpenAd_IsEnabled
-
-This function returns `true` if the automatic management of the App Open Ad lifecycle is enabled, `false` otherwise.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_AppOpenAd_IsEnabled()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Versioning:**
-
-* `1.4.0` - This function was **introduced**.
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# AdMob_AppOpenAd_Load
-
-This function should be called when you want to load an app open ad. Calling it will send a request to the ad server to provide an app open ad, which will then be loaded into the app for display.
-
-This function does not show the ad, just stores it in memory ready to be shown. If you do not call this function before trying to show an ad, nothing will be shown.
-
-> [!NOTE]
->
->  You can check whether the app open ad is loaded or not using the function [AdMob_AppOpenAd_IsLoaded](app_open#admob_appopenad_isloaded).
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_AppOpenAd_Load()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [AdMobErrors](constants#admoberrors)
+[AdMobError](general#admoberror).Ok if the show request was accepted,
+[AdMobError](general#admoberror).NoAdsLoaded if no app open ad is currently loaded, an error code otherwise.
 
 <br>
 
 **Triggers:**
 
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
-This event is triggered if the awaited task succeeds.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_LOADED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-
-<br>
-
-This event is triggered if the awaited task fails.
+Fires once per show-lifecycle event on success; fires once with `success = false` and no
+`type` if the ad fails to show.
 
 |Key|Type|Description|
 |----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_LOAD_FAILED`|
-|unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Unit identifier of the advertisement|
-|errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
-|errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
+|result|[AdMobResult](general#admobresult)|The event's result.|
+|type|[AdMobAppOpenAdShowEvent](app_open#admobappopenadshowevent)|Which show-lifecycle event this is. Absent when<br>`result.success` is `false`.|
 
 <br>
 
-**Versioning:**
-
-* `1.4.0` - This function was **introduced**.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_AppOpenAd_Show
+# AdMobAppOpenAdShowEvent
 
-This function will show the app open ad, if one is available and loaded. You can check whether an ad is available using the function [AdMob_AppOpenAd_IsLoaded](app_open#admob_appopenad_isloaded).
+The show-lifecycle events [admob_app_open_ad_show](app_open#admob_app_open_ad_show)'s (and, when auto-showing,
+[admob_app_open_ad_enable](app_open#admob_app_open_ad_enable)'s) callback can fire with on success. Numeric values are
+extension-owned.
 
-> [!NOTE]
->
->  While an app open ad is being shown, your app will be put into the background and will effectively be "paused".
+These constants are referenced by the following functions:
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_AppOpenAd_Show()
-> ```
+* [admob_app_open_ad_enable](app_open#admob_app_open_ad_enable)
+* [admob_app_open_ad_show](app_open#admob_app_open_ad_show)
 
 <br>
 
- <br>
+|Member|Description|
+|----|----|
+|`Shown`|The app open ad was displayed.|
+|`Dismissed`|The user closed the app open ad.|
+|`Clicked`|The user clicked the app open ad.|
+|`Impression`|The app open ad recorded an impression.|
 
 <br>
 
-**Returns:**
-
-> [AdMobErrors](constants#admoberrors)
-
-<br>
-
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-This event is triggered is the ad view is closed by the user.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_DISMISSED`|
-
-<br>
-
-This event is triggered if the awaited task fails.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_SHOW_FAILED`|
-|errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
-|errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
-
-<br>
-
-This event is triggered if the awaited task succeeds.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_APP_OPEN_SHOWED`|
-
-<br>
-
-**Versioning:**
-
-* `1.4.0` - This function was **introduced**.
-
-<br>
-
-<br>
 
 ---
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# AdMob_AppOpenAd_IsLoaded
-
-This function returns whether an app open ad is loaded.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_AppOpenAd_IsLoaded()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-**Versioning:**
-
-* `1.4.0` - This function was **introduced**.
-
-<br>
-
-<br>

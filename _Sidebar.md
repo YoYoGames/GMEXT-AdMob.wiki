@@ -3,8 +3,8 @@
 ### Guides
 
  * [Setup](setup)
- * [Quick Start Guide](quick_start_guide)
- * [Workflow](workflow)
+ * [Getting Started](getting_started)
+ * [Extension Options](extension_options)
 
 ### Modules
 
@@ -17,7 +17,3 @@
  * [Rewarded Interstitial](reward_interstitial)
  * [App Open Ads](app_open)
  * [Settings](settings)
-
-### Extras
-
- * [Constants](constants)

@@ -2,22 +2,30 @@
 
 # **Banner**
 
-This module contains functions for banner ads.
+Functions for creating and managing banner ads - a small ad that stays anchored to the top or
+bottom of the screen.
 
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [~~AdMob_Banner_Init~~ :no_entry:](banner#admob_banner_init)
-* [AdMob_Banner_Set_AdUnit](banner#admob_banner_set_adunit)
-* [AdMob_Banner_Create](banner#admob_banner_create)
-* [AdMob_Banner_Create_Ext](banner#admob_banner_create_ext)
-* [AdMob_Banner_GetWidth](banner#admob_banner_getwidth)
-* [AdMob_Banner_GetHeight](banner#admob_banner_getheight)
-* [AdMob_Banner_Move](banner#admob_banner_move)
-* [AdMob_Banner_Show](banner#admob_banner_show)
-* [AdMob_Banner_Hide](banner#admob_banner_hide)
-* [AdMob_Banner_Remove](banner#admob_banner_remove)
+* [admob_banner_set_ad_unit](banner#admob_banner_set_ad_unit)
+* [admob_banner_create](banner#admob_banner_create)
+* [admob_banner_create_ext](banner#admob_banner_create_ext)
+* [admob_banner_get_width](banner#admob_banner_get_width)
+* [admob_banner_get_height](banner#admob_banner_get_height)
+* [admob_banner_move](banner#admob_banner_move)
+* [admob_banner_show](banner#admob_banner_show)
+* [admob_banner_hide](banner#admob_banner_hide)
+* [admob_banner_remove](banner#admob_banner_remove)
+
+## Constants
+
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
+
+* [AdMobBannerAlignment](banner#admobbanneralignment)
+* [AdMobBannerSize](banner#admobbannersize)
+* [AdMobBannerCallbackEvent](banner#admobbannercallbackevent)
 
 <br>
 
@@ -25,31 +33,22 @@ This module offers a collection of functions designed to address specific tasks 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Banner_Init
+# admob_banner_set_ad_unit
 
-> :no_entry: This function was **deprecated** with version 1.3.0.
-
-This function initialises the target identifier for banner functions.
-
-> [!NOTE]
->
->  Please refer to [AdMob_Banner_Set_AdUnit](banner#admob_banner_set_adunit) for more information.
+Sets the ad unit ID used by [admob_banner_create](banner#admob_banner_create)/[admob_banner_create_ext](banner#admob_banner_create_ext).
+Must be called before either of those.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Banner_Init(adUnitId)
+> admob_banner_set_ad_unit(ad_unit_id)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ad unit ID|
-
-<br>
-
- <br>
+|ad_unit_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The banner ad unit ID, from the AdMob dashboard.|
 
 <br>
 
@@ -59,37 +58,199 @@ This function initialises the target identifier for banner functions.
 
 <br>
 
-**Versioning:**
-
-* `1.3.0` - :no_entry: This function was **deprecated**.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Banner_Set_AdUnit
+# admob_banner_create
 
-This function sets the target identifier for banner functions, Banner functions don't allow multiple preloaded identifiers.
+Creates and loads a banner ad, horizontally centered, anchored to the top or bottom of the
+screen. Only one banner exists at a time - calling this again replaces the previous banner.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Banner_Set_AdUnit(adUnitId)
+> admob_banner_create(size, bottom, callback)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|adUnitId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ad unit ID|
+|size|[AdMobBannerSize](banner#admobbannersize)|The banner size to request.|
+|bottom|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` to anchor the banner to the bottom of the screen, `false` for the top.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call for every lifecycle event on this banner, for as<br>long as it exists.|
 
 <br>
 
- <br>
+**Returns:**
+
+> [AdMobError](general#admoberror)
+
+[AdMobError](general#admoberror).Ok if the create request was accepted, an error
+code otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once per lifecycle event, for as long as this banner exists (not a one-shot
+load-then-show pair like the other ad families - a banner has one ongoing callback for its whole
+lifecycle).
+
+|Key|Type|Description|
+|----|----|----|
+|result|[AdMobResult](general#admobresult)|The event's result. `success` is `false` only for<br>[AdMobBannerCallbackEvent](banner#admobbannercallbackevent).LoadFailed.|
+|type|[AdMobBannerCallbackEvent](banner#admobbannercallbackevent)|Which lifecycle event this is.|
+
+<br>
+
+**Example:**
+
+```gml
+admob_banner_set_ad_unit("ca-app-pub-3940256099942544/6300978111");
+admob_banner_create(AdMobBannerSize.Banner, true, function(_result, _type)
+{
+    if (_type == AdMobBannerCallbackEvent.LoadFailed)
+        show_debug_message($"Banner failed to load: {_result.error_message}");
+    else
+        show_debug_message($"Banner event: {_type}");
+});
+```
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# admob_banner_create_ext
+
+Same as [admob_banner_create](banner#admob_banner_create), with an explicit horizontal alignment instead of
+always centering.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> admob_banner_create_ext(size, bottom, alignment, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|size|[AdMobBannerSize](banner#admobbannersize)|The banner size to request.|
+|bottom|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` to anchor the banner to the bottom of the screen, `false` for the top.|
+|alignment|[AdMobBannerAlignment](banner#admobbanneralignment)|The horizontal alignment for the banner.|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The function to call for every lifecycle event on this banner, for as<br>long as it exists.|
+
+<br>
+
+**Returns:**
+
+> [AdMobError](general#admoberror)
+
+[AdMobError](general#admoberror).Ok if the create request was accepted, an error
+code otherwise.
+
+<br>
+
+**Triggers:**
+
+> [Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
+
+Fires once per lifecycle event, for as long as this banner exists. Same shape as
+[admob_banner_create](banner#admob_banner_create)'s callback.
+
+|Key|Type|Description|
+|----|----|----|
+|result|[AdMobResult](general#admobresult)|The event's result. `success` is `false` only for<br>[AdMobBannerCallbackEvent](banner#admobbannercallbackevent).LoadFailed.|
+|type|[AdMobBannerCallbackEvent](banner#admobbannercallbackevent)|Which lifecycle event this is.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# admob_banner_get_width
+
+Gets the width, in pixels, of the current banner ad.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> admob_banner_get_width()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The banner's width in pixels, or `0` if no banner exists.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# admob_banner_get_height
+
+Gets the height, in pixels, of the current banner ad.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> admob_banner_get_height()
+> ```
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+The banner's height in pixels, or `0` if no banner exists.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# admob_banner_move
+
+Moves the current banner ad to the opposite edge of the screen.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> admob_banner_move(bottom)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|bottom|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` to anchor the banner to the bottom of the screen, `false` for the top.|
 
 <br>
 
@@ -99,355 +260,162 @@ This function sets the target identifier for banner functions, Banner functions 
 
 <br>
 
-**Versioning:**
-
-* `1.3.0` - This function was **introduced**.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Banner_Create
+# admob_banner_show
 
-This function creates a banner ad.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Makes a previously-hidden banner ad visible again. Does nothing if no banner exists.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Banner_Create(size, bottom)
+> admob_banner_show()
 > ```
-
-|Argument|Type|Description|
-|----|----|----|
-|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The type of the banner to be displayed.|
-|bottom|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the banner should be placed at the bottom of the display.|
-
-<br>
-
- <br>
 
 <br>
 
 **Returns:**
 
-> [AdMobErrors](constants#admoberrors)
+> N/A
 
 <br>
 
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-This event is triggered if the awaited task succeeds.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_LOADED`|
-
-<br>
-
-This event is triggered if the awaited task fails.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_LOAD_FAILED`|
-|errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
-|errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
-
-<br>
-
-This event is triggered if a banner ad was opened.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_AD_OPENED`|
-
-<br>
-
-This event is triggered if a banner ad was closed.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_AD_CLOSED`|
-
-<br>
-
-This event is triggered if a banner ad was clicked.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_AD_CLICKED`|
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Banner_Create_Ext
+# admob_banner_hide
 
-This function creates a banner ad with extended alignment options.
-
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+Hides the current banner ad without destroying it - it keeps its loaded state and can be
+shown again with [admob_banner_show](banner#admob_banner_show). Does nothing if no banner exists.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Banner_Create_Ext(size, bottom, alignment)
+> admob_banner_hide()
 > ```
-
-|Argument|Type|Description|
-|----|----|----|
-|size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The type of the banner to be displayed.|
-|bottom|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the banner should be placed at the bottom of the display.|
-|alignment|[AdMobBannerAlignment](constants#admobbanneralignment)|The horizontal alignment to be used by the banner.|
-
-<br>
-
- <br>
 
 <br>
 
 **Returns:**
 
-> [AdMobErrors](constants#admoberrors)
+> N/A
 
 <br>
 
-**Triggers:**
-
-> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
-
-This event is triggered if the awaited task succeeds.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_LOADED`|
-
-<br>
-
-This event is triggered if the awaited task fails.
-
-|Key|Type|Description|
-|----|----|----|
-|type|[AdMobEvent](constants#admobevent)|The constant `ADMOB_EV_BANNER_LOAD_FAILED`|
-|errorMessage|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|the error code responsible for the failure|
-|errorCode|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|the error message of the error code|
-
-<br>
-
-**Versioning:**
-
-* `1.4.0` - This function was **introduced**.
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Banner_GetWidth
+# admob_banner_remove
 
-This function gets the width of the currently loaded banner ad block. The value returned is in pixels.
-
-> [!NOTE]
->
->  This function returns the width in screen pixels, it’s up to the developer to convert the value to the correct scale according to the render target being used.
+Destroys the current banner ad entirely. Call [admob_banner_create](banner#admob_banner_create)/
+[admob_banner_create_ext](banner#admob_banner_create_ext) again to create a new one.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Banner_GetWidth()
+> admob_banner_remove()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
 **Returns:**
 
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+> N/A
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Banner_GetHeight
+# AdMobBannerAlignment
 
-This function gets the height of the currently loaded banner ad block. The value returned is in pixels.
+Extension-defined horizontal banner placement values, used by
+[admob_banner_create_ext](banner#admob_banner_create_ext).
 
-> [!NOTE]
->
->  This function returns the height in screen pixels, it’s up to the developer to convert the value to the correct scale according to the render target being used.
+These constants are referenced by the following functions:
 
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_Banner_GetHeight()
-> ```
+* [admob_banner_create_ext](banner#admob_banner_create_ext)
 
 <br>
 
- <br>
+|Member|Description|
+|----|----|
+|`Left`||
+|`Center`||
+|`Right`||
 
 <br>
 
-**Returns:**
-
-> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Banner_Move
+# AdMobBannerSize
 
-This function moves a banner that has been previously added. You supply a boolean that will determine if the banner should be placed at the bottom or at the top of the display.
+Extension-defined numeric mapping to Google's banner-size APIs.
 
-<br>
+These constants are referenced by the following functions:
 
-**Syntax:**
-
-> ```gml
-> AdMob_Banner_Move(bottom)
-> ```
-
-|Argument|Type|Description|
-|----|----|----|
-|bottom|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether the banner should be placed at the bottom of the display.|
+* [admob_banner_create](banner#admob_banner_create)
+* [admob_banner_create_ext](banner#admob_banner_create_ext)
 
 <br>
 
- <br>
+|Member|Description|
+|----|----|
+|`Banner`|A standard 320x50 banner.|
+|`LargeBanner`|A 320x100 banner.|
+|`MediumRectangle`|A 300x250 banner.|
+|`FullBanner`|A 468x60 banner.|
+|`Leaderboard`|A 728x90 banner.|
+|`SmartBanner`|A screen-width, auto-height banner. Deprecated by Google in favor of adaptive<br>banners - kept for backward compatibility.|
+|`AnchoredAdaptive`|A screen-width banner with a height Google optimizes for the current<br>device and orientation. The recommended choice for new integrations.|
 
 <br>
 
-**Returns:**
-
-> [AdMobErrors](constants#admoberrors)
-
-<br>
-
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Banner_Show
+# AdMobBannerCallbackEvent
 
-This function shows the currently active, but hidden, banner ad block. When called, the banner will be shown to the user again and will be able to receive input.
+The lifecycle events [admob_banner_create](banner#admob_banner_create)/[admob_banner_create_ext](banner#admob_banner_create_ext)'s
+callback can fire with. Numeric values are extension-owned.
 
-You can hide the banner again at any time using the [AdMob_Banner_Hide](banner#admob_banner_hide) function.
+These constants are referenced by the following functions:
 
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_Banner_Show()
-> ```
+* [admob_banner_create](banner#admob_banner_create)
+* [admob_banner_create_ext](banner#admob_banner_create_ext)
 
 <br>
 
- <br>
+|Member|Description|
+|----|----|
+|`Loaded`|The banner finished loading and is ready to show.|
+|`LoadFailed`|The banner failed to load. [AdMobResult](general#admobresult).success is `false` for this<br>event only.|
+|`Opened`|The banner was clicked and an overlay was presented.|
+|`Clicked`|The user clicked the banner.|
+|`Closed`|The overlay presented after a click was closed.|
+|`Impression`|The banner recorded an impression.|
 
 <br>
 
-**Returns:**
-
-> [AdMobErrors](constants#admoberrors)
-
-<br>
-
-<br>
 
 ---
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# AdMob_Banner_Hide
-
-This function hides the currently active banner ad block. When called, the banner will be removed from the user’s view and will no longer receive input.
-
-You can show the banner again at any time using the [AdMob_Banner_Show](banner#admob_banner_show) function.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_Banner_Hide()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [AdMobErrors](constants#admoberrors)
-
-<br>
-
-<br>
-
----
-
-<p align="right"><a href="#top">Back To Top</a></p>
-
-# AdMob_Banner_Remove
-
-This function removes the currently active banner from the app. If you call this function then want to show ads again, you must call the [AdMob_Banner_Create](banner#admob_banner_create) function first to add a new banner to the display.
-
-<br>
-
-**Syntax:**
-
-> ```gml
-> AdMob_Banner_Remove()
-> ```
-
-<br>
-
- <br>
-
-<br>
-
-**Returns:**
-
-> [AdMobErrors](constants#admoberrors)
-
-<br>
-
-<br>

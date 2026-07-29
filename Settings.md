@@ -2,14 +2,14 @@
 
 # **Settings**
 
-This module contains functions related to AdMob settings.
+App-wide audio settings for video ads.
 
 ## Functions
 
 This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [AdMob_Settings_SetVolume](settings#admob_settings_setvolume)
-* [AdMob_Settings_SetMuted](settings#admob_settings_setmuted)
+* [admob_settings_set_volume](settings#admob_settings_set_volume)
+* [admob_settings_set_muted](settings#admob_settings_set_muted)
 
 <br>
 
@@ -17,25 +17,22 @@ This module offers a collection of functions designed to address specific tasks 
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Settings_SetVolume
+# admob_settings_set_volume
 
-This method provides control over the sound's loudness when playing rewarded video ads. This method will trigger a reload of the current Interstitial and RewardedVideo ads.
+Sets the app-level volume for video ads (rewarded video, and any video content in
+interstitial/rewarded interstitial/app open/banner ads). Applies to ads loaded after this call.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Settings_SetVolume(value)
+> admob_settings_set_volume(value)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The amount to set the volume to (a value from 0 (muted) to 1.0 (full media volume). Defaults to 1.0)|
-
-<br>
-
- <br>
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The volume, from `0` (silent) to `1` (full volume).|
 
 <br>
 
@@ -45,31 +42,26 @@ This method provides control over the sound's loudness when playing rewarded vid
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
-# AdMob_Settings_SetMuted
+# admob_settings_set_muted
 
-This method provides control over muting the sound when playing rewarded video ads. This method will trigger a reload of the current Interstitial and RewardedVideo ads.
+Sets the app-level mute state for video ads. Applies to ads loaded after this call.
 
 <br>
 
 **Syntax:**
 
 > ```gml
-> AdMob_Settings_SetMuted(value)
+> admob_settings_set_muted(muted)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
-|value|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to mute the sound|
-
-<br>
-
- <br>
+|muted|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|`true` to mute video ads.|
 
 <br>
 
@@ -79,4 +71,5 @@ This method provides control over muting the sound when playing rewarded video a
 
 <br>
 
-<br>
+
+---
