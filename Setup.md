@@ -10,10 +10,9 @@ While Google is primarily directed towards supporting their Android platform, th
 >
 >  To build and deploy to iOS it's required for the developer to install CocoaPods. ([installation guide](https://gamemaker.io/en/help/articles/ios-and-tvos-using-cocoapods))
 
-If you have not already signed up for an AdMob account, you should [do this now](https://support.google.com/admob/answer/7356219?hl=en) (it's free), and also ensure that you have your game set up and running on the target platform(s). You can find setup guides from the following links:
+If you have not already signed up for an AdMob account, you should [do this now](https://support.google.com/admob/answer/7356219?hl=en) (it's free), and also ensure that you have your game set up and running on the target platform(s).
 
-* [Setting Up For Android](https://gamemaker.io/en/help/articles/setting-up-for-android)
-* [Setting Up For iOS](https://gamemaker.io/en/help/articles/setting-up-for-ios-including-ipados)
+You can find instructions on how to set up for these targets in your chosen GameMaker version's "Required SDKs" wiki page on the [GameMaker Wiki](https://github.com/YoYoGames/GameMaker-Bugs/wiki#platform-setup-guides)
 
 We also recommend that you read the **AdMob Implementation Guidelines**, as these outline how Google expects you to use each type of ad unit:
 
